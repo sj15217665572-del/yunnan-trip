@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>云南大理·丽江 5天4夜亲子自驾攻略</title>
+<style>
+  :root {
+    --bg-primary: #0b101b;
+    --accent-1: #3b82f6;
+    --accent-2: #8b5cf6;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-highlight: rgba(255, 255, 255, 0.25);
+    --text-main: #f8fafc;
+    --text-muted: rgba(248, 250, 252, 0.68);
+    --text-dim: rgba(248, 250, 252, 0.45);
+    --serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    background: #05070c;
+    color: var(--text-main);
+    font-family: var(--sans);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* 移动端主容器 */
+  .app-shell {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 100dvh;
+    background: var(--bg-primary);
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+    transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 动态氛围光晕层 */
+  .ambient-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(72px);
+    opacity: 0.55;
+    transition: background 1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    will-change: transform, background;
+  }
+
+  .orb-1 {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    right: -60px;
+    background: var(--accent-1);
+    animation: floatOrb1 14s ease-in-out infinite alternate;
+  }
+
+  .orb-2 {
+    width: 280px;
+    height: 280px;
+    bottom: -60px;
+    left: -80px;
+    background: var(--accent-2);
+    animation: floatOrb2 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatOrb1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-30px, 40px) scale(1.15); }
+  }
+
+  @keyframes floatOrb2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, -30px) scale(1.1); }
+  }
+
+  /* 光影粒子画布 */
+  #particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.75;
+  }
+
+  /* 顶部悬浮导航条 */
+  .top-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+    background: linear-gradient(to bottom, rgba(5, 7, 12, 0.72), transparent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-nav::-webkit-scrollbar { display: none; }
+
+  .nav-pill {
+    flex: 0 0 auto;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-pill.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 磁吸全屏滚动容器 */
+  .snap-container {
+    position: relative;
+    z-index: 2;
+    height: 100dvh;
+    width: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .snap-container::-webkit-scrollbar { display: none; }
+
+  /* 每一屏卡片 */
+  .snap-section {
+    height: 100dvh;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    padding: 56px 16px max(18px, env(safe-area-inset-bottom));
+    position: relative;
+  }
+
+  /* 杂志级大字号衬线标题区 */
+  .hero-header {
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+    padding: 4px 2px;
+  }
+
+  .day-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .day-badge {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 11px;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    margin-bottom: 6px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* 玻璃拟态主浮层 */
+  .glass-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .panel-scroll::-webkit-scrollbar { display: none; }
+
+  /* D4 AB分组切换器 */
+  .segment-control {
+    display: flex;
+    padding: 4px;
+    margin: 12px 14px 4px;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex: 0 0 auto;
+  }
+
+  .segment-btn {
+    flex: 1;
+    padding: 8px 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .segment-btn.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 时间轴节点 */
+  .timeline-item {
+    position: relative;
+    padding-left: 18px;
+    padding-bottom: 12px;
+    border-left: 1.5px solid rgba(255, 255, 255, 0.15);
+    margin-left: 6px;
+  }
+  .timeline-item:last-child {
+    border-left-color: transparent;
+    padding-bottom: 4px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -5.5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-1);
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px var(--accent-1);
+  }
+
+  .node-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+  }
+
+  .node-card:active {
+    transform: scale(0.985);
+  }
+
+  .node-card.open {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .node-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .node-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-1);
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+    filter: brightness(1.35);
+  }
+
+  .node-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.35;
+  }
+
+  .node-chevron {
+    font-size: 12px;
+    color: var(--text-dim);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-top: 2px;
+  }
+
+  .node-card.open .node-chevron {
+    transform: rotate(180deg);
+    color: #fff;
+  }
+
+  /* 平滑展开避坑与宝宝提醒 */
+  .node-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .node-card.open .node-body {
+    grid-template-rows: 1fr;
+  }
+
+  .node-body-inner {
+    overflow: hidden;
+  }
+
+  .node-details {
+    padding-top: 9px;
+    margin-top: 9px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .tag-pill {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-top: 1px;
+  }
+
+  .tag-pitfall {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+
+  .tag-baby {
+    background: rgba(236, 72, 153, 0.2);
+    color: #f472b6;
+    border: 1px solid rgba(236, 72, 153, 0.35);
+  }
+
+  .tag-info {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  /* 底部滑动提示 */
+  .swipe-hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    padding-top: 8px;
+    flex: 0 0 auto;
+    letter-spacing: 0.06em;
+  }
+
+  /* 预算页样式 */
+  .budget-hero {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .budget-total-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .budget-total-num {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .budget-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .budget-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .budget-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .budget-amt {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fde68a;
+    white-space: nowrap;
+  }
+
+  .budget-amt.paid {
+    color: #6ee7b7;
+  }
+
+  /* 待办清单样式 */
+  .todo-progress-wrap {
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .todo-progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .todo-bar-bg {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .todo-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #38bdf8);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .todo-group-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 12px 0 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .todo-item.done {
+    opacity: 0.52;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .todo-box {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    font-size: 11px;
+    color: #0b101b;
+    transition: all 0.2s ease;
+  }
+
+  .todo-item.done .todo-box {
+    background: #34d399;
+    border-color: #34d399;
+  }
+
+  .todo-text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #fff;
+  }
+
+  .todo-item.done .todo-text {
+    text-decoration: line-through;
+  }
+
+  /* 应急电话样式 */
+  .sos-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sos-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .sos-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .sos-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .copy-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .copy-btn:active {
+    transform: scale(0.94);
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  /* Toast 提示 */
+  .toast {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 23, 42, 0.92);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <!-- 动态氛围光晕 -->
+  <div class="ambient-layer">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <!-- 光影粒子 -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- 顶部导航 -->
+  <nav class="top-nav" id="top-nav"></nav>
+
+  <!-- 磁吸全屏滚动主容器 -->
+  <main class="snap-container" id="snap-container"></main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">已复制</div>
+</div>
+
+<script>
+// 每一屏的主题氛围色、光晕色、粒子色
+const SECTIONS = [
+  {
+    id: 'd0',
+    nav: 'D0 12/11',
+    bg: '#0c1122',
+    accent1: '#6366f1',
+    accent2: '#3b82f6',
+    particle: '147, 197, 253',
+    eyebrow: 'DAY 0 · 12月11日 周五晚',
+    badge: '错峰赴机场',
+    title: '夜奔人和站\n多睡1.5小时',
+    meta: ['🚇 地铁约1h15', '🏨 人和站附近(待定)', '👶 22:45前哄睡'],
+    nodes: [
+      { time: '20:30 前', title: '吃完晚饭、行李全部打包', info: '宝宝用品单独一包，提前给宝宝洗漱换好睡衣。', baby: '随身包备好奶瓶、水杯、尿不湿、安抚玩偶、小毯子。' },
+      { time: '21:00—22:15', title: '花地湾地铁站 → 3号线人和站', info: '推荐：1号线(公园前换2号线) → 嘉禾望岗换3号线北延段 → 人和站。', pitfall: '避开体育西路大客流；推车与大件行李走无障碍电梯。' },
+      { time: '22:15—22:45', title: '入住人和站附近酒店', info: '到店即向礼宾/前台预约明早 05:20 免费送 T2 班车。', pitfall: '务必确认 6 人+行李一趟车坐得下！22:45 前哄睡宝宝。' }
+    ]
+  },
+  {
+    id: 'd1',
+    nav: 'D1 12/12',
+    bg: '#0d1b2a',
+    accent1: '#0ea5e9',
+    accent2: '#f59e0b',
+    particle: '125, 211, 252',
+    eyebrow: 'DAY 1 · 12月12日 周六',
+    badge: '初见洱海',
+    title: '早班机抵大理\n海舌公园日落',
+    meta: ['✈️ CZ2039 06:50-09:45', '🚗 约80km / 2h10', '🏨 已订：大理阿奈耶'],
+    nodes: [
+      { time: '05:00—05:35', title: '起床 → 免费班车送达广州T2', info: '比原计划03:45起床多睡1h15，05:20乘班车约10分钟到T2。', baby: '直接抱上车，上飞机继续补觉。' },
+      { time: '05:35—09:45', title: '值机安检 → 飞往大理 CZ2039', info: '6人+婴儿车走人工柜台；起飞前30分钟截止值机。', pitfall: '广州—大理直飞班次少，误机基本等次日，早班机勿卡点！' },
+      { time: '10:20—11:05', title: '一嗨大理机场店取车（传祺M8）', info: '订单 1248351630，站内取还，支持蜂巢柜自助取钥匙。', pitfall: '绕车拍视频（四角/轮毂/玻璃/油表），装好儿童安全座椅，确认异地还车费为0。' },
+      { time: '11:05—14:40', title: '自驾抵湾桥阿奈耶 · 午餐与午睡', info: '走大丽路G214约50km/1h15。民宿一线海景，房间可看日出。', pitfall: '别跟导航钻进洱海生态廊道（禁机动车）。第一天不洗温泉、不喝酒，适应2000m海拔。' },
+      { time: '14:40—16:30', title: '喜洲古镇：严家大院+四方街+转角楼', info: '12月稻田已收割为冬小麦青苗，主打白族民居与现烤喜洲粑粑。', baby: '石板路推车颠，建议用背带；点菜说“宝宝吃，不放辣、少盐”。' },
+      { time: '16:45—18:35', title: '海舌公园看洱海、红嘴鸥与日落', info: '12月日落约18:20—18:35，看完日落再走。', baby: '半岛风大无遮挡，给宝宝戴帽子+防风外套，日落完立刻回车加衣。' }
+    ]
+  },
+  {
+    id: 'd2',
+    nav: 'D2 12/13',
+    bg: '#13182b',
+    accent1: '#ec4899',
+    accent2: '#6366f1',
+    particle: '244, 114, 182',
+    eyebrow: 'DAY 2 · 12月13日 周日',
+    badge: '环海东移',
+    title: '周城亲子扎染\n双廊枕海日落',
+    meta: ['🚗 约53km / 1h25', '🎨 周城扎染', '🏨 双廊(待定)'],
+    nodes: [
+      { time: '07:40—09:00', title: '露台看洱海日出 + 酒店早餐', info: '西岸面朝东，12月日出约07:55—08:10，宝宝睡到自然醒。', baby: '阿奈耶早餐口碑不错，路上可在喜洲买破酥粑粑当零食。' },
+      { time: '09:00—10:45', title: '周城村：白族扎染亲子体验', info: '约60—90分钟，参考50—120元/人。淡季建议提前半天电话预约。', baby: '2岁宝宝可选图案、按手印；染缸煮染由大人完成，看住孩子别碰热水锅。' },
+      { time: '10:45—12:10', title: '环海东路 → 双廊外围停车场', info: '约35km/50分钟。上关段12月东北季风大、横风明显，控制车速。', pitfall: '双廊核心区24h交通管制！导航设“双廊北入口停车场”，提前约客栈电瓶车接行李。' },
+      { time: '12:10—14:45', title: '观海午餐 + 宝宝午睡', info: '尝洱海酸辣鱼/铜锅鱼；宝宝吃清蒸鱼(挑刺)、蒸蛋、鱼汤泡饭。', baby: '13:15—14:45 客栈午睡，大人轮流去海边拍照，别都走开。' },
+      { time: '14:45—18:35', title: '双廊古镇 + 玉几岛 + 等日落', info: '太阳宫/月亮宫外景拍照即可；18:20—18:35 西望苍山晚霞。', pitfall: '玉几岛有台阶，婴儿车不便；本次不去南诏风情岛（坐船太耗时）。' }
+    ]
+  },
+  {
+    id: 'd3',
+    nav: 'D3 12/14',
+    bg: '#0f1f24',
+    accent1: '#14b8a6',
+    accent2: '#3b82f6',
+    particle: '94, 234, 212',
+    eyebrow: 'DAY 3 · 12月14日 周一',
+    badge: '奔向雪山',
+    title: '大丽高速北上\n白沙与束河古镇',
+    meta: ['🚗 约155km / 2h30', '🎫 古城维护费¥250', '🏨 束河/白沙(连住2晚)'],
+    nodes: [
+      { time: '07:30—09:15', title: '双廊晨景 + 退房装车', info: '前一晚约好08:30客栈接驳行李到外围停车场，预留30分钟不卡点。', pitfall: '清晨双廊人少光线好，适合拍全家福。' },
+      { time: '09:15—11:45', title: '大丽高速：双廊 → 白沙/束河', info: '全行程唯一长途日（约155km）。09:00后出发避开清晨山雾。', pitfall: '隧道多、长下坡多，不跟大车、不空挡滑行；中途服务区停1次让宝宝活动。' },
+      { time: '11:45—14:40', title: '纳西午餐 + 宝宝午睡', info: '优先住束河北门附近（停车吃饭方便）。', pitfall: '新规：2025年8月起白沙/束河强制查验古城维护费（50元/成人，宝宝免），带身份证！' },
+      { time: '14:40—17:50', title: '白沙古镇 + 束河古镇慢逛', info: '白沙看玉龙雪山视角极佳；束河青龙桥、九鼎龙潭比大研安静。', baby: '丽江海拔2400m，第一晚别洗太久热水澡、多喝水。' },
+      { time: '18:15—20:00', title: '束河腊排骨火锅 + 备战D4', info: '带娃选电锅不选炭火，点清汤锅底给宝宝涮菜。', pitfall: '今晚务必向客栈预订D4 06:30路早，备好羽绒服、氧气瓶、证件！' }
+    ]
+  },
+  {
+    id: 'd4',
+    nav: 'D4 12/15',
+    bg: '#10192b',
+    accent1: '#38bdf8',
+    accent2: '#a855f7',
+    particle: '186, 230, 253',
+    eyebrow: 'DAY 4 · 12月15日 周二',
+    badge: '玉龙雪山',
+    title: '冰川4506米\nAB分组会合蓝月谷',
+    meta: ['🏔️ 7-8℃温差', '🤝 10:45 蓝月谷会合', '🏨 束河/白沙(连住)'],
+    isD4: true,
+    groups: {
+      A: [
+        { time: '06:45—07:55', title: '路早出发 → 甘海子游客中心', info: '约25-30km/35-40分钟。记住停车场区域编号并拍照！', pitfall: '大索道实名限流，需刷身份证原件。' },
+        { time: '07:55—09:10', title: '租棉衣/买氧气 → 环保车赴大索道下站', info: '棉衣约50元/件，氧气约20-30元/瓶，不必从市区背。', pitfall: '环保车一人一座，宝宝虽免票但必须报人数预留车位！' },
+        { time: '09:10—10:10', title: '乘大索道登顶 4506m 冰川公园', info: '索道约10分钟，平台上慢走、拍照、吸氧，停留40—50分钟。', pitfall: '头晕恶心立即吸氧下撤；高血压/心脏病/严重贫血勿上。' },
+        { time: '10:45—12:00', title: '下山赴蓝月谷与 B 组会合', info: '10:45 蓝月谷会合拍全家福！可坐电瓶车减少步行。', pitfall: '景区信号一般，约定“找不到就回游客中心(12:10午餐)”。' },
+        { time: '12:10—14:50', title: '游客中心午餐 → 返程回酒店', info: '14:10必须上车返程（若看《印象丽江》则顺延，18:00前返店）。', pitfall: 'D4晚是最后采购伴手礼机会，明早无逛街时间。' }
+      ],
+      B: [
+        { time: '06:45—07:55', title: '路早出发 → 甘海子游客中心', info: '与A组同车前往。宝宝多穿一层：羽绒+抓绒+帽子+手套。', baby: '带好宝宝粥、温水保温杯、折叠伞车及户口本/出生证明复印件。' },
+        { time: '07:55—09:10', title: '环保车 → 云杉坪索道下站', info: '先爬高后降海拔，错开排队高峰。', baby: '环保车一人一座，提前报人数留位；伞车可折叠上环保车。' },
+        { time: '09:10—10:10', title: '云杉坪索道(3200m) 栈道漫步', info: '索道约5-8分钟（约60元/人，1.2m以下免）。', baby: '不跑跳、不在山上睡觉！若宝宝蔫/嗜睡/嘴唇发紫，立刻下撤。' },
+        { time: '10:45—12:00', title: '下山赴蓝月谷与 A 组会合', info: '海拔降至2800m更轻松，一起逛白水河、拍全家福。', baby: '高原中午紫外线强，给宝宝涂儿童防晒霜、戴墨镜/遮阳帽。' },
+        { time: '12:10—14:50', title: '游客中心午餐 → 车上补觉返店', info: '宝宝先吃自带粥/面条，14:10随车返程，车上/背带里午睡。', pitfall: '今晚把所有行李打包好，明早06:30起床赶早班机。' }
+      ]
+    }
+  },
+  {
+    id: 'd5',
+    nav: 'D5 12/16',
+    bg: '#1c141d',
+    accent1: '#f97316',
+    accent2: '#ec4899',
+    particle: '253, 186, 116',
+    eyebrow: 'DAY 5 · 12月16日 周三',
+    badge: '满载返程',
+    title: '三义机场还车\n飞回温暖广州',
+    meta: ['🚗 约38km / 1h', '🔑 09:30 硬性还车', '✈️ CZ6604 10:45-13:05'],
+    nodes: [
+      { time: '06:30—07:50', title: '起床路早 → 退房装车出发', info: '前一晚已打包，07:50准时从束河/白沙出发赴机场。', pitfall: '检查证件、充电器、宝宝用品、伴手礼别落房间！' },
+      { time: '07:50—09:20', title: '自驾赴三义机场 + 一嗨还车', info: '09:30是硬性还车时间。机场附近加满油，站内还车验车签字。', pitfall: '核对结算单异地还车费应为0；违章押金2000元30天后退。' },
+      { time: '09:25—10:45', title: '值机托运 → 登机返穗 CZ6604', info: '10:15截止值机，走人工柜台。母婴室换尿布冲奶。', baby: '起降时让宝宝喝水或吃小零食缓解耳压。13:05抵广州T2！' }
+    ]
+  },
+  {
+    id: 'budget',
+    nav: '💰 预算',
+    bg: '#111815',
+    accent1: '#10b981',
+    accent2: '#eab308',
+    particle: '110, 231, 183',
+    eyebrow: 'BUDGET · 6人 5天4夜',
+    badge: '不含购物',
+    title: '全程费用估算\n2.4万—2.8万元',
+    meta: ['✈️ 机票已出', '🚗 租车已订', '🏨 住宿1晚已订/3晚待定'],
+    type: 'budget'
+  },
+  {
+    id: 'todo',
+    nav: '✅ 待办',
+    bg: '#121324',
+    accent1: '#8b5cf6',
+    accent2: '#06b6d4',
+    particle: '196, 181, 253',
+    eyebrow: 'CHECKLIST · 本地持久化',
+    badge: '自动保存',
+    title: '行前待办清单\n勾选即存本地',
+    meta: ['💾 localStorage 持久化', '📱 离线可用'],
+    type: 'todo'
+  },
+  {
+    id: 'sos',
+    nav: '🆘 应急',
+    bg: '#211014',
+    accent1: '#ef4444',
+    accent2: '#f59e0b',
+    particle: '252, 165, 165',
+    eyebrow: 'EMERGENCY · 一键复制',
+    badge: '安全第一',
+    title: '应急电话与\n高原处置卡',
+    meta: ['📋 点击号码一键复制', '🏥 医院/租车/救援'],
+    type: 'sos'
+  }
+];
+
+const BUDGET_ITEMS = [
+  { name: '机票（6人·已出票）', sub: 'CZ2039 广州-大理 / CZ6604 丽江-广州', amt: '¥11,610', paid: true },
+  { name: '租车（7座MPV·已订）', sub: '一嗨 传祺M8大师 3天23小时（含基础险）', amt: '¥1,000', paid: true },
+  { name: '异地还车费', sub: '大理取—丽江三义还（一嗨官方免）', amt: '¥0', paid: true },
+  { name: '住宿（3间×4晚）', sub: 'D1阿奈耶已订；D2双廊+D3-D4束河待定', amt: '¥4,200—10,800', paid: false },
+  { name: '玉龙雪山门票与索道', sub: '进山100×5 + 环保车20×6 + 大索道140×3 + 云杉坪60×2', amt: '约 ¥1,160', paid: false },
+  { name: '丽江古城维护费', sub: '50元×5位成人（1.2m以下宝宝免）', amt: '¥250', paid: false },
+  { name: '餐饮（5天6人）', sub: '400—650元/天（部分酒店含早）', amt: '¥2,000—3,250', paid: false },
+  { name: '油费 + 过路 + 停车', sub: '全程约550-600km / 大丽高速 / 景区停车', amt: '¥580—900', paid: false },
+  { name: '保险 + 杂费', sub: '旅游意外+租车全险+氧气瓶+棉衣+送机', amt: '¥600—1,100', paid: false }
+];
+
+const TODO_GROUPS = [
+  {
+    title: '出发前 10 天（12/2—12/4）',
+    items: [
+      { id: 't1', text: '打一嗨客服400-888-6608：确认儿童安全座椅、第三排安全带、异地还车费为0' },
+      { id: 't2', text: '核对6人机票姓名/票号/儿童票种，尽量选连座' },
+      { id: 't3', text: '订余下3晚酒店：D0人和站(含05:20送T2班车)、D2双廊(问停车与接行李)、D3-D4束河连住' }
+    ]
+  },
+  {
+    title: '出发前 7 天（12/5—12/7）',
+    items: [
+      { id: 't4', text: '“丽江旅游集团”小程序抢D4 09:00-09:30大索道票(A组3人) + 云杉坪(B组2人)' },
+      { id: 't5', text: '购买旅游意外险（含高原/自驾）+ 租车尊享全险' },
+      { id: 't6', text: '若一嗨不提供安全座椅，自备便携式安全座椅' }
+    ]
+  },
+  {
+    title: '出发前 3 天（12/8—12/10）',
+    items: [
+      { id: 't7', text: '线上购买玉龙雪山门票/环保车票（务必报宝宝人数预留车位）' },
+      { id: 't8', text: '备齐氧气瓶、儿童防晒霜、帽子/手套/围巾/厚袜、美林退烧药' },
+      { id: 't9', text: '下载云南离线地图、预约码截图、证件复印件分开放' },
+      { id: 't10', text: '确认D0人和站酒店 05:20 免费送机班车（6人+行李一趟坐得下）' }
+    ]
+  },
+  {
+    title: '出发前 1 天（12/11）',
+    items: [
+      { id: 't11', text: '打包行李，宝宝用品单独一包，充电宝充满' },
+      { id: 't12', text: '21:00 花地湾地铁出发 → 人和站酒店，22:45前哄睡宝宝' }
+    ]
+  }
+];
+
+const SOS_ITEMS = [
+  { title: '急救中心', sub: '高原重度不适/意识模糊立即拨打', copy: '120' },
+  { title: '报警电话', sub: '交通事故/紧急求助', copy: '110' },
+  { title: '一嗨租车客服', sub: '订单号：1248351630（传祺M8）', copy: '400-888-6608' },
+  { title: '旅游投诉 / 咨询', sub: '云南省政务/文旅服务热线', copy: '12345' },
+  { title: '全国旅游热线', sub: '景区/消费维权', copy: '12301' },
+  { title: '大理州人民医院', sub: '大理市下关（导航直达）', copy: '大理州人民医院' },
+  { title: '丽江市人民医院', sub: '丽江市古城区福慧路（导航直达）', copy: '丽江市人民医院' }
+];
+
+// 渲染时间轴节点
+function renderNodes(nodes) {
+  return nodes.map((n, idx) => `
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="node-card ${idx === 0 ? 'open' : ''}" onclick="toggleNode(this)">
+        <div class="node-head">
+          <div>
+            <div class="node-time">${n.time}</div>
+            <div class="node-title">${n.title}</div>
+          </div>
+          <div class="node-chevron">▾</div>
+        </div>
+        <div class="node-body">
+          <div class="node-body-inner">
+            <div class="node-details">
+              ${n.info ? `<div class="tag-row"><span class="tag-pill tag-info">行程</span><span>${n.info}</span></div>` : ''}
+              ${n.pitfall ? `<div class="tag-row"><span class="tag-pill tag-pitfall">避坑</span><span>${n.pitfall}</span></div>` : ''}
+              ${n.baby ? `<div class="tag-row"><span class="tag-pill tag-baby">宝宝</span><span>${n.baby}</span></div>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 渲染所有页面
+const navEl = document.getElementById('top-nav');
+const containerEl = document.getElementById('snap-container');
+
+navEl.innerHTML = SECTIONS.map((s, i) => `
+  <button class="nav-pill ${i === 0 ? 'active' : ''}" data-index="${i}" onclick="scrollToSection(${i})">${s.nav}</button>
+`).join('');
+
+containerEl.innerHTML = SECTIONS.map((s, i) => {
+  let bodyHtml = '';
+  if (s.isD4) {
+    bodyHtml = `
+      <div class="glass-panel">
+        <div class="segment-control">
+          <button class="segment-btn active" onclick="switchD4Group('A', this)">A组 · 3人 4506m大索道</button>
+          <button class="segment-btn" onclick="switchD4Group('B', this)">B组 · 2大+娃 云杉坪</button>
+        </div>
+        <div class="panel-scroll" id="d4-timeline">
+          ${renderNodes(s.groups.A)}
+        </div>
+      </div>
+    `;
+  } else if (s.type === 'budget') {
+    bodyHtml = `
+      <div class="glass-panel">
+        <div class="panel-scroll">
+          <div class="budget-hero">
+            <div>
+              <div class="budget-total-label">常规舒适档预计总花费（6人）</div>
+              <div class="budget-total-num">¥24,000 — 28,000</div>
+            </div>
+            <span class="tag-pill tag-info">已付 ¥12,610</span>
+          </div>
+          <div class="budget-list">
+            ${BUDGET_ITEMS.map(b => `
+              <div class="budget-row">
+                <div>
+                  <div class="budget-name">${b.name}</div>
+                  <div class="budget-sub">${b.sub}</div>
+                </div>
+                <div class="budget-amt ${b.paid ? 'paid' : ''}">${b.amt}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (s.type === 'todo') {
+    bodyHtml = `
+      <div class="glass-panel">
+        <div class="panel-scroll">
+          <div class="todo-progress-wrap">
+            <div class="todo-progress-head">
+              <span>行前准备进度</span>
+              <span id="todo-count">0 / 12</span>
+            </div>
+            <div class="todo-bar-bg"><div class="todo-bar-fill" id="todo-bar"></div></div>
+          </div>
+          <div id="todo-list-root"></div>
+        </div>
+      </div>
+    `;
+  } else if (s.type === 'sos') {
+    bodyHtml = `
+      <div class="glass-panel">
+        <div class="panel-scroll">
+          <div class="sos-grid">
+            ${SOS_ITEMS.map(item => `
+              <div class="sos-card">
+                <div>
+                  <div class="sos-title">${item.title}</div>
+                  <div class="sos-sub">${item.sub}</div>
+                </div>
+                <button class="copy-btn" onclick="copyText('${item.copy}')">复制 ${item.copy.length > 8 ? '' : item.copy}</button>
+              </div>
+            `).join('')}
+          </div>
+          <div style="margin-top:12px; padding:12px; border-radius:14px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.28); font-size:12px; line-height:1.55; color:#fecaca;">
+            <strong>👶 宝宝高反红线：</strong>若出现蔫、嗜睡、拒食、呕吐、嘴唇发紫，<strong>立即下撤到低海拔</strong>，不吸氧硬扛、不继续行程，回丽江市区就医。
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="glass-panel">
+        <div class="panel-scroll">
+          ${renderNodes(s.nodes)}
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <section class="snap-section" data-index="${i}" id="sec-${s.id}">
+      <header class="hero-header">
+        <div class="day-eyebrow">
+          <span>${s.eyebrow}</span>
+          <span class="day-badge">${s.badge}</span>
+        </div>
+        <h1 class="hero-title">${s.title.replace('\n', '<br>')}</h1>
+        <div class="hero-meta">
+          ${s.meta.map(m => `<span class="meta-chip">${m}</span>`).join('')}
+        </div>
+      </header>
+      ${bodyHtml}
+      <div class="swipe-hint">${i < SECTIONS.length - 1 ? '↑ 上滑切换下一屏' : '已到最后一屏 · 点击顶部导航快速跳转'}</div>
+    </section>
+  `;
+}).join('');
+
+// 交互逻辑：展开/收起时间节点
+window.toggleNode = function(card) {
+  card.classList.toggle('open');
+};
+
+// 交互逻辑：D4 AB 分组切换
+window.switchD4Group = function(group, btn) {
+  const btns = btn.parentElement.querySelectorAll('.segment-btn');
+  btns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d4Data = SECTIONS.find(s => s.id === 'd4');
+  const timeline = document.getElementById('d4-timeline');
+  timeline.innerHTML = renderNodes(d4Data.groups[group]);
+  timeline.scrollTop = 0;
+};
+
+// 交互逻辑：待办 localStorage 持久化
+const STORAGE_KEY = 'yunnan_trip_todos_v1';
+let todoState = {};
+try {
+  todoState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+} catch (e) { todoState = {}; }
+
+function renderTodos() {
+  const root = document.getElementById('todo-list-root');
+  if (!root) return;
+  let total = 0, done = 0;
+  root.innerHTML = TODO_GROUPS.map(g => {
+    const itemsHtml = g.items.map(it => {
+      total++;
+      const isDone = !!todoState[it.id];
+      if (isDone) done++;
+      return `
+        <div class="todo-item ${isDone ? 'done' : ''}" onclick="toggleTodo('${it.id}')">
+          <div class="todo-box">${isDone ? '✓' : ''}</div>
+          <div class="todo-text">${it.text}</div>
+        </div>
+      `;
+    }).join('');
+    return `<div class="todo-group-title">${g.title}</div>${itemsHtml}`;
+  }).join('');
+  document.getElementById('todo-count').textContent = `${done} / ${total}`;
+  document.getElementById('todo-bar').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+}
+
+window.toggleTodo = function(id) {
+  todoState[id] = !todoState[id];
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todoState)); } catch (e) {}
+  renderTodos();
+};
+renderTodos();
+
+// 交互逻辑：一键复制 + Toast
+let toastTimer = null;
+window.copyText = function(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(`已复制：${text}`)).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+};
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(`已复制：${text}`); } catch (e) { showToast('复制失败，请长按'); }
+  document.body.removeChild(ta);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// 导航跳转
+window.scrollToSection = function(idx) {
+  const sec = containerEl.children[idx];
+  if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+};
+
+// 监听当前屏，同步切换氛围色、光晕与粒子色调
+let currentParticleRGB = SECTIONS[0].particle;
+const shell = document.getElementById('app-shell');
+
+function applyTheme(idx) {
+  const s = SECTIONS[idx];
+  if (!s) return;
+  shell.style.setProperty('--bg-primary', s.bg);
+  shell.style.setProperty('--accent-1', s.accent1);
+  shell.style.setProperty('--accent-2', s.accent2);
+  currentParticleRGB = s.particle;
+
+  const pills = navEl.querySelectorAll('.nav-pill');
+  pills.forEach((p, i) => {
+    p.classList.toggle('active', i === idx);
+    if (i === idx) {
+      p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+      const idx = Number(entry.target.dataset.index);
+      applyTheme(idx);
+    }
+  });
+}, { root: containerEl, threshold: [0.55] });
+
+Array.from(containerEl.children).forEach(sec => observer.observe(sec));
+
+// 轻量光影粒子引擎
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = shell.clientWidth;
+  canvas.height = shell.clientHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 28; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2 + 0.8,
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: -Math.random() * 0.4 - 0.15,
+    alpha: Math.random() * 0.5 + 0.2
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+    if (p.x < -10) p.x = canvas.width + 10;
+    if (p.x > canvas.width + 10) p.x = -10;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${currentParticleRGB}, ${p.alpha})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+</script>
+</body>
+</html>
