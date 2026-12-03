@@ -1,1197 +1,1552 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>云南大理·丽江 5天4夜亲子自驾攻略</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>云南 5 天 4 夜 · 亲子自驾 · 12.12—12.16</title>
 <style>
-  :root {
-    --bg-primary: #0b101b;
-    --accent-1: #3b82f6;
-    --accent-2: #8b5cf6;
-    --glass-bg: rgba(255, 255, 255, 0.08);
-    --glass-border: rgba(255, 255, 255, 0.16);
-    --glass-highlight: rgba(255, 255, 255, 0.25);
-    --text-main: #f8fafc;
-    --text-muted: rgba(248, 250, 252, 0.68);
-    --text-dim: rgba(248, 250, 252, 0.45);
-    --serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    height: 100%;
-    width: 100%;
-    background: #05070c;
-    color: var(--text-main);
-    font-family: var(--sans);
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-  }
-
-  /* 移动端主容器 */
-  .app-shell {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    height: 100dvh;
-    background: var(--bg-primary);
-    overflow: hidden;
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
-    transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* 动态氛围光晕层 */
-  .ambient-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(72px);
-    opacity: 0.55;
-    transition: background 1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-    will-change: transform, background;
-  }
-
-  .orb-1 {
-    width: 320px;
-    height: 320px;
-    top: -80px;
-    right: -60px;
-    background: var(--accent-1);
-    animation: floatOrb1 14s ease-in-out infinite alternate;
-  }
-
-  .orb-2 {
-    width: 280px;
-    height: 280px;
-    bottom: -60px;
-    left: -80px;
-    background: var(--accent-2);
-    animation: floatOrb2 18s ease-in-out infinite alternate;
-  }
-
-  @keyframes floatOrb1 {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-30px, 40px) scale(1.15); }
-  }
-
-  @keyframes floatOrb2 {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(40px, -30px) scale(1.1); }
-  }
-
-  /* 光影粒子画布 */
-  #particle-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.75;
-  }
-
-  /* 顶部悬浮导航条 */
-  .top-nav {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
-    background: linear-gradient(to bottom, rgba(5, 7, 12, 0.72), transparent);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .top-nav::-webkit-scrollbar { display: none; }
-
-  .nav-pill {
-    flex: 0 0 auto;
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .nav-pill.active {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.38);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-  }
-
-  /* 磁吸全屏滚动容器 */
-  .snap-container {
-    position: relative;
-    z-index: 2;
-    height: 100dvh;
-    width: 100%;
-    overflow-y: scroll;
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-  }
-  .snap-container::-webkit-scrollbar { display: none; }
-
-  /* 每一屏卡片 */
-  .snap-section {
-    height: 100dvh;
-    width: 100%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    display: flex;
-    flex-direction: column;
-    padding: 56px 16px max(18px, env(safe-area-inset-bottom));
-    position: relative;
-  }
-
-  /* 杂志级大字号衬线标题区 */
-  .hero-header {
-    flex: 0 0 auto;
-    margin-bottom: 12px;
-    padding: 4px 2px;
-  }
-
-  .day-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-
-  .day-badge {
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    font-size: 11px;
-  }
-
-  .hero-title {
-    font-family: var(--serif);
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: #fff;
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-    margin-bottom: 6px;
-  }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 11.5px;
-    color: var(--text-muted);
-  }
-
-  .meta-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  /* 玻璃拟态主浮层 */
-  .glass-panel {
-    flex: 1 1 auto;
-    min-height: 0;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 22px;
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  .panel-scroll {
-    flex: 1 1 auto;
-    overflow-y: auto;
-    padding: 14px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .panel-scroll::-webkit-scrollbar { display: none; }
-
-  /* D4 AB分组切换器 */
-  .segment-control {
-    display: flex;
-    padding: 4px;
-    margin: 12px 14px 4px;
-    background: rgba(0, 0, 0, 0.28);
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    flex: 0 0 auto;
-  }
-
-  .segment-btn {
-    flex: 1;
-    padding: 8px 6px;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 600;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .segment-btn.active {
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  }
-
-  /* 时间轴节点 */
-  .timeline-item {
-    position: relative;
-    padding-left: 18px;
-    padding-bottom: 12px;
-    border-left: 1.5px solid rgba(255, 255, 255, 0.15);
-    margin-left: 6px;
-  }
-  .timeline-item:last-child {
-    border-left-color: transparent;
-    padding-bottom: 4px;
-  }
-
-  .timeline-dot {
-    position: absolute;
-    left: -5.5px;
-    top: 6px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent-1);
-    border: 2px solid #fff;
-    box-shadow: 0 0 10px var(--accent-1);
-  }
-
-  .node-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
-  }
-
-  .node-card:active {
-    transform: scale(0.985);
-  }
-
-  .node-card.open {
-    background: rgba(255, 255, 255, 0.11);
-    border-color: rgba(255, 255, 255, 0.24);
-  }
-
-  .node-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .node-time {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--accent-1);
-    letter-spacing: 0.04em;
-    margin-bottom: 2px;
-    filter: brightness(1.35);
-  }
-
-  .node-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-    line-height: 1.35;
-  }
-
-  .node-chevron {
-    font-size: 12px;
-    color: var(--text-dim);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    margin-top: 2px;
-  }
-
-  .node-card.open .node-chevron {
-    transform: rotate(180deg);
-    color: #fff;
-  }
-
-  /* 平滑展开避坑与宝宝提醒 */
-  .node-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .node-card.open .node-body {
-    grid-template-rows: 1fr;
-  }
-
-  .node-body-inner {
-    overflow: hidden;
-  }
-
-  .node-details {
-    padding-top: 9px;
-    margin-top: 9px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.14);
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .tag-row {
-    display: flex;
-    gap: 6px;
-    align-items: flex-start;
-  }
-
-  .tag-pill {
-    flex: 0 0 auto;
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 5px;
-    margin-top: 1px;
-  }
-
-  .tag-pitfall {
-    background: rgba(245, 158, 11, 0.2);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.35);
-  }
-
-  .tag-baby {
-    background: rgba(236, 72, 153, 0.2);
-    color: #f472b6;
-    border: 1px solid rgba(236, 72, 153, 0.35);
-  }
-
-  .tag-info {
-    background: rgba(56, 189, 248, 0.18);
-    color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-  }
-
-  /* 底部滑动提示 */
-  .swipe-hint {
-    text-align: center;
-    font-size: 11px;
-    color: var(--text-dim);
-    padding-top: 8px;
-    flex: 0 0 auto;
-    letter-spacing: 0.06em;
-  }
-
-  /* 预算页样式 */
-  .budget-hero {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .budget-total-label {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-
-  .budget-total-num {
-    font-family: var(--serif);
-    font-size: 24px;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .budget-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .budget-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .budget-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: #fff;
-  }
-
-  .budget-sub {
-    font-size: 11px;
-    color: var(--text-dim);
-    margin-top: 2px;
-  }
-
-  .budget-amt {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #fde68a;
-    white-space: nowrap;
-  }
-
-  .budget-amt.paid {
-    color: #6ee7b7;
-  }
-
-  /* 待办清单样式 */
-  .todo-progress-wrap {
-    margin-bottom: 12px;
-    background: rgba(0, 0, 0, 0.25);
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .todo-progress-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-
-  .todo-bar-bg {
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    overflow: hidden;
-  }
-
-  .todo-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #34d399, #38bdf8);
-    width: 0%;
-    transition: width 0.35s ease;
-  }
-
-  .todo-group-title {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin: 12px 0 6px;
-    letter-spacing: 0.04em;
-  }
-
-  .todo-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 7px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .todo-item.done {
-    opacity: 0.52;
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .todo-box {
-    flex: 0 0 18px;
-    height: 18px;
-    border-radius: 6px;
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
-    font-size: 11px;
-    color: #0b101b;
-    transition: all 0.2s ease;
-  }
-
-  .todo-item.done .todo-box {
-    background: #34d399;
-    border-color: #34d399;
-  }
-
-  .todo-text {
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: #fff;
-  }
-
-  .todo-item.done .todo-text {
-    text-decoration: line-through;
-  }
-
-  /* 应急电话样式 */
-  .sos-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .sos-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 11px 12px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .sos-title {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #fff;
-  }
-
-  .sos-sub {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  .copy-btn {
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
-    flex: 0 0 auto;
-    transition: transform 0.15s ease, background 0.2s ease;
-  }
-
-  .copy-btn:active {
-    transform: scale(0.94);
-    background: rgba(255, 255, 255, 0.28);
-  }
-
-  /* Toast 提示 */
-  .toast {
-    position: absolute;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(15, 23, 42, 0.92);
-    color: #fff;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 50;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+  /* ---------- base ---------- */
+  :root{
+    --ink:#f7f2e8;
+    --ink-2:rgba(247,242,232,.64);
+    --ink-3:rgba(247,242,232,.4);
+    --hair:rgba(255,255,255,.085);
+    --glow:#ff9a4d;
+    --glow-2:#ff5a36;
+    --accent:#ffc08a;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --safe-t:env(safe-area-inset-top,0px);
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#06080b;color-scheme:dark}
+  body{
+    font-family:var(--sans);color:var(--ink);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  body.p-d0{--glow:#ff9a4d;--glow-2:#ff5a36;--accent:#ffc08a}
+  body.p-lake{--glow:#3fd9c0;--glow-2:#2b8fd6;--accent:#93f0dd}
+  body.p-snow{--glow:#dcecff;--glow-2:#7fa9d6;--accent:#d3e6ff}
+  body.p-alert{--glow:#ff6a5a;--glow-2:#ff2f55;--accent:#ffb3a8}
+  .serif{font-family:var(--serif)}
+  [hidden]{display:none!important}
+  a{color:inherit}
+
+  /* ---------- ambient ---------- */
+  .ambient{position:fixed;inset:0;z-index:0;overflow:hidden;max-width:480px;margin:0 auto}
+  .sky{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease}
+  .sky--d0{
+    opacity:1;
+    background:
+      radial-gradient(80% 55% at 78% 0%,rgba(255,138,61,.32),transparent 62%),
+      radial-gradient(70% 50% at 6% 80%,rgba(255,84,38,.2),transparent 66%),
+      linear-gradient(172deg,#1b1009 0%,#120b07 46%,#080605 100%);
+  }
+  .sky--lake{
+    background:
+      radial-gradient(76% 50% at 72% -4%,rgba(63,217,192,.26),transparent 62%),
+      radial-gradient(62% 46% at 2% 88%,rgba(43,143,214,.22),transparent 66%),
+      linear-gradient(178deg,#071a1d 0%,#081419 52%,#05080a 100%);
+  }
+  .sky--snow{
+    background:
+      radial-gradient(88% 55% at 50% -12%,rgba(220,236,255,.32),transparent 60%),
+      radial-gradient(58% 44% at 88% 92%,rgba(127,169,214,.2),transparent 66%),
+      linear-gradient(178deg,#101923 0%,#0b1119 55%,#06090d 100%);
+  }
+  .sky--alert{
+    background:
+      radial-gradient(72% 50% at 18% 0%,rgba(255,58,58,.24),transparent 62%),
+      radial-gradient(60% 46% at 86% 100%,rgba(255,92,60,.18),transparent 66%),
+      linear-gradient(178deg,#190c0c 0%,#100809 58%,#070505 100%);
+  }
+  body.p-d0 .sky--d0,
+  body.p-lake .sky--lake,
+  body.p-snow .sky--snow,
+  body.p-alert .sky--alert{opacity:1}
+
+  .orb{
+    position:absolute;border-radius:50%;filter:blur(84px);
+    background:var(--glow);opacity:.4;
+    transition:background 1.2s ease,opacity 1.2s ease;
+    will-change:transform;
+  }
+  .orb--1{width:min(72vmax,540px);height:min(72vmax,540px);top:-34vmax;right:-30vmax;animation:drift1 26s ease-in-out infinite alternate}
+  .orb--2{width:min(64vmax,480px);height:min(64vmax,480px);bottom:-36vmax;left:-28vmax;background:var(--glow-2);opacity:.28;animation:drift2 34s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate3d(-6vmax,4vmax,0) scale(1.09)}}
+  @keyframes drift2{to{transform:translate3d(5vmax,-4vmax,0) scale(.93)}}
+
+  .grain{
+    position:absolute;inset:0;opacity:.055;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    background-size:160px 160px;
+  }
+
+  /* ---------- shell ---------- */
+  .deck{
+    position:relative;z-index:1;height:100vh;height:100dvh;
+    max-width:480px;margin:0 auto;
+    overflow-y:scroll;overflow-x:hidden;
+    scroll-snap-type:y mandatory;scroll-behavior:smooth;
+    scrollbar-width:none;overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    box-shadow:0 0 0 1px rgba(255,255,255,.055),0 60px 140px -60px #000;
+  }
+  .deck::-webkit-scrollbar{display:none}
+  .screen{
+    position:relative;height:100vh;height:100dvh;
+    scroll-snap-align:start;scroll-snap-stop:always;
+    overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+    display:flex;flex-direction:column;gap:14px;
+    padding:calc(78px + var(--safe-t)) 18px calc(28px + var(--safe-b));
+  }
+  .screen::-webkit-scrollbar{display:none}
+  .screen > *{flex-shrink:0}
+  /* keyboard focus */
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
+    outline:2px solid var(--accent);outline-offset:3px;border-radius:8px
+  }
+  .task input:focus-visible + .task__box{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- dock ---------- */
+  .prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;pointer-events:none}
+  .prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+    background:linear-gradient(90deg,var(--accent),var(--glow-2));transition:transform .15s linear}
+  .dock{
+    position:fixed;z-index:30;top:calc(9px + var(--safe-t));left:50%;transform:translateX(-50%);
+    width:min(calc(100% - 14px),468px);
+    display:flex;justify-content:center;gap:3px;padding:5px;border-radius:999px;
+    background:rgba(14,14,16,.55);border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+    box-shadow:0 14px 34px -20px #000,inset 0 1px 0 rgba(255,255,255,.14);
+    overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+  }
+  .dock::-webkit-scrollbar{display:none}
+  .dock a{
+    flex:0 0 auto;padding:6px 8.5px;border-radius:999px;
+    font-size:11.5px;letter-spacing:.04em;color:rgba(255,255,255,.6);
+    text-decoration:none;transition:color .25s,background .25s,box-shadow .25s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dock a.is-on{
+    color:#0b0e12;background:linear-gradient(165deg,#fdf8ef,#e8eef6);
+    box-shadow:0 6px 16px -10px #000,0 0 0 1px rgba(255,255,255,.35);
+    font-weight:600;
+  }
+
+  /* ---------- head ---------- */
+  .head{position:relative;flex:0 0 auto;padding-top:2px}
+  .kicker{display:flex;align-items:center;gap:8px;margin:0 0 10px;
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);opacity:.92}
+  .kicker .bar{width:20px;height:1px;background:currentColor;opacity:.65}
+  .title{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(33px,9.6vw,43px);line-height:1.06;letter-spacing:.035em;
+    margin:0;text-shadow:0 2px 34px rgba(0,0,0,.5);
+  }
+  .lede{margin:11px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-2);max-width:31em}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+  .facts li{
+    font-size:10.5px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045);color:var(--ink-2);
+  }
+  .ghost{
+    position:absolute;right:-2px;top:-26px;font-family:var(--serif);
+    font-size:122px;line-height:1;font-weight:700;color:#fff;opacity:.055;
+    pointer-events:none;letter-spacing:-.05em;
+  }
+
+  /* ---------- glass panel ---------- */
+  .panel{
+    position:relative;flex:0 0 auto;border-radius:20px;padding:14px 15px;
+    background:linear-gradient(158deg,rgba(255,255,255,.095),rgba(255,255,255,.032));
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 22px 48px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+  }
+  .panel__hd{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);
+  }
+  .panel__hd span:first-child{font-size:11.5px;letter-spacing:.14em;color:var(--ink-2)}
+  .panel__hd span:last-child{font-size:10px;color:var(--ink-3);letter-spacing:.05em}
+
+  /* collapsible panels */
+  .acc{padding:0}
+  .acc>summary{list-style:none;cursor:pointer;padding:14px 15px;-webkit-tap-highlight-color:transparent}
+  .acc>summary::-webkit-details-marker{display:none}
+  .acc>summary .panel__hd{padding-bottom:0;border-bottom:0}
+  .acc>summary .panel__hd span:last-child::after{content:"▾";display:inline-block;margin-left:6px;font-size:9px;transition:transform .25s}
+  .acc[open]>summary .panel__hd span:last-child::after{transform:rotate(180deg)}
+  .acc>summary .panel__hd span:last-child{white-space:nowrap}
+  .acc__bd{padding:9px 15px 14px;border-top:1px solid var(--hair);margin-top:-1px}
+
+  /* ---------- timeline ---------- */
+  .row{border-bottom:1px solid var(--hair)}
+  .row:last-child{border-bottom:0}
+  .node{
+    display:grid;grid-template-columns:44px 1fr 12px;gap:12px;align-items:center;
+    width:100%;padding:10px 0;border:0;background:none;color:inherit;font:inherit;
+    text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .node__time{
+    font-family:var(--serif);font-size:12.5px;color:var(--accent);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap;
+  }
+  .node__t{display:block;font-size:14.5px;font-weight:600;line-height:1.35;letter-spacing:.01em}
+  .node__d{display:block;margin-top:2px;font-size:11px;line-height:1.45;color:var(--ink-3);letter-spacing:.01em}
+  .chev{
+    width:7px;height:7px;justify-self:center;
+    border-right:1.4px solid var(--ink-3);border-bottom:1.4px solid var(--ink-3);
+    transform:rotate(45deg);transition:transform .3s ease;opacity:.85;
+  }
+  .row.open .chev{transform:rotate(225deg)}
+  .more{height:0;overflow:hidden;transition:height .34s cubic-bezier(.2,.7,.2,1)}
+  .more__in{overflow:hidden}
+  .more__body{padding:0 0 13px 56px;font-size:12px;line-height:1.74;color:var(--ink-2)}
+  .more__body p{margin:0 0 7px}
+  .more__body p:last-child{margin-bottom:0}
+  .tagx{
+    display:inline-block;margin-right:5px;padding:1px 6px;border-radius:5px;
+    font-size:9.5px;letter-spacing:.1em;vertical-align:1px;
+    background:rgba(255,168,108,.17);color:#ffc79a;
+  }
+  .tagx--b{background:rgba(108,226,206,.14);color:#9be9da}
+  .more__body .amap{margin-top:2px}
+
+  /* ---------- amap buttons ---------- */
+  .amap{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:5px 10px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.055);
+    color:var(--ink-2);font-size:11px;line-height:1.2;letter-spacing:.02em;
+    text-decoration:none;white-space:nowrap;
+    transition:background .2s,border-color .2s,color .2s,transform .12s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .amap:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:var(--ink)}
+  .amap:active{transform:scale(.97)}
+  .amap__pin{font-size:10.5px;opacity:.95}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;margin:0 -3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .amap{flex:0 0 auto}
+
+  /* ---------- hotel ---------- */
+  .hotel h3{font-family:var(--serif);font-size:18.5px;font-weight:600;letter-spacing:.02em;margin:9px 0 5px}
+  .tag{
+    display:inline-block;font-size:9.5px;letter-spacing:.14em;padding:3px 8px;border-radius:6px;
+    border:1px solid rgba(255,255,255,.16);color:var(--accent);background:rgba(255,255,255,.045);
+  }
+  .tag--todo{color:var(--ink-3)}
+  .hotel__addr{margin:0;font-size:11px;line-height:1.65;color:var(--ink-3)}
+  .hotel__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+  .hotel__meta{font-size:10.5px;line-height:1.5;color:var(--ink-2)}
+  .hotel__foot--stack{flex-wrap:wrap}
+  .hotel__foot--stack .hotel__meta{flex:1 1 100%}
+  .hotel__foot--stack .amap{margin-left:auto}
+
+  /* ---------- money ---------- */
+  .money-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .money{
+    border-radius:18px;padding:14px 13px;
+    background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 40px -26px #000;
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  }
+  .money__k{font-size:9.5px;letter-spacing:.16em;color:var(--ink-3)}
+  .money__v{font-family:var(--serif);font-size:27px;line-height:1.1;margin-top:8px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .money__v small{font-size:12px;opacity:.65;margin-right:2px}
+  .money__s{margin-top:6px;font-size:10px;line-height:1.5;color:var(--accent);opacity:.9}
+  .line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
+  .line:last-child{border-bottom:0}
+  .line__n{font-size:12px;color:var(--ink-2);line-height:1.5}
+  .line__n i{display:block;font-style:normal;font-size:10px;color:var(--ink-3);margin-top:2px}
+  .line__v{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+  .line__v em{font-style:normal;font-size:10px;color:var(--ink-3);margin-left:3px}
+  .total{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:2px;
+    padding:14px 15px;border-radius:18px;
+    background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.18);
+  }
+  .total__k{font-size:10px;letter-spacing:.16em;color:var(--ink-3)}
+  .total__v{font-family:var(--serif);font-size:24px;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+  .total__s{font-size:10px;color:var(--accent);text-align:right;line-height:1.5}
+
+  /* ---------- todo ---------- */
+  .progress{margin-top:12px}
+  .progress__bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .progress__fill{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),var(--glow-2));
+    box-shadow:0 0 16px var(--glow);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+  .progress__meta{display:flex;justify-content:space-between;margin-top:7px;font-size:10.5px;letter-spacing:.06em;color:var(--ink-3)}
+  .group{margin-top:15px}
+  .group:first-of-type{margin-top:13px}
+  .group__hd{margin:0 0 4px;font-size:10px;letter-spacing:.16em;color:var(--accent);opacity:.92}
+  .task{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--hair);cursor:pointer;position:relative}
+  .task:last-child{border-bottom:0}
+  .task input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .task__box{
+    flex:0 0 auto;width:17px;height:17px;margin-top:1px;border-radius:5px;position:relative;
+    border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.04);transition:.2s;
+  }
+  .task input:checked + .task__box{background:var(--accent);border-color:var(--accent)}
+  .task input:checked + .task__box::after{
+    content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;
+    border-right:2px solid #0c1116;border-bottom:2px solid #0c1116;transform:rotate(42deg);
+  }
+  .task input:checked ~ .task__txt{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.28)}
+  .task__txt{font-size:12px;line-height:1.62;color:var(--ink-2)}
+  .ghostbtn{
+    align-self:flex-start;margin-top:2px;background:none;border:1px solid rgba(255,255,255,.16);
+    color:var(--ink-3);font:inherit;font-size:10.5px;letter-spacing:.1em;
+    padding:6px 13px;border-radius:999px;cursor:pointer;
+  }
+
+  /* ---------- emergency ---------- */
+  .sos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sos button{
+    border-radius:18px;padding:15px 14px;text-align:left;cursor:pointer;color:var(--ink);
+    background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -26px #000;
+    font:inherit;transition:transform .12s,background .2s;
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  }
+  .sos button:active{transform:scale(.98)}
+  .sos__n{font-family:var(--serif);font-size:33px;line-height:1;letter-spacing:.02em}
+  .sos__k{margin-top:7px;font-size:10px;letter-spacing:.16em;color:var(--ink-3)}
+  .numline{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    padding:12px 0;border:0;border-bottom:1px solid var(--hair);background:none;color:inherit;
+    font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .numline:last-child{border-bottom:0}
+  .numline__l b{display:block;font-size:12.5px;font-weight:600}
+  .numline__l span{display:block;font-size:10px;color:var(--ink-3);margin-top:2px}
+  .numline__v{font-family:var(--serif);font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .numline__v::after{content:"复制";font-family:var(--sans);font-size:9px;letter-spacing:.08em;color:var(--ink-3);margin-left:7px}
+  .hosp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair)}
+  .hosp:last-child{border-bottom:0}
+  .hosp__l b{display:block;font-size:12.5px;font-weight:600}
+  .hosp__l span{display:block;font-size:10px;color:var(--ink-3);margin-top:2px}
+
+  /* ---------- meeting ---------- */
+  .meet{
+    position:relative;overflow:hidden;border-radius:20px;padding:16px;
+    border:1px solid rgba(255,255,255,.2);
+    background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 22px 46px -26px #000;
+  }
+  .meet::after{
+    content:"";position:absolute;right:-64px;top:-76px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,var(--glow),transparent 70%);
+    opacity:.38;filter:blur(18px);animation:pulse 6.5s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{opacity:.62;transform:scale(1.14)}}
+  .meet__row{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+  .meet__t{font-family:var(--serif);font-size:35px;line-height:1;color:var(--accent);letter-spacing:.01em}
+  .meet__b b{display:block;font-size:13.5px}
+  .meet__b span{display:block;margin-top:4px;font-size:11px;line-height:1.6;color:var(--ink-2)}
+
+  /* ---------- d4 ---------- */
+  .seg{
+    display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  }
+  .seg button{
+    border:0;background:none;color:var(--ink-2);font:inherit;font-size:11px;line-height:1.25;
+    padding:9px 4px;border-radius:999px;letter-spacing:.02em;cursor:pointer;transition:.25s;
+  }
+  .seg button b{font-size:12.5px;font-weight:600}
+  .seg button.is-on{
+    background:linear-gradient(165deg,#fdf8ef,#e6eef7);color:#101a22;
+    box-shadow:0 8px 22px -12px #000;
+  }
+  .kv{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:11.5px;line-height:1.65}
+  .kv:last-child{border-bottom:0}
+  .kv b{flex:0 0 64px;font-size:11px;color:var(--accent);font-weight:600}
+  .kv span{color:var(--ink-2)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + var(--safe-b));z-index:60;
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    padding:9px 16px;border-radius:999px;
+    background:rgba(18,18,20,.9);border:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    font-size:12px;color:#fff;white-space:nowrap;transition:opacity .28s,transform .28s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .deck{scroll-behavior:auto}
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .panel{background:rgba(22,24,28,.82)}
+    .dock{background:rgba(14,14,16,.92)}
+    .money,.sos button,.meet{background:rgba(24,26,30,.78)}
   }
 </style>
 </head>
-<body>
-<div class="app-shell" id="app-shell">
-  <!-- 动态氛围光晕 -->
-  <div class="ambient-layer">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-  </div>
-  <!-- 光影粒子 -->
-  <canvas id="particle-canvas"></canvas>
+<body class="p-d0">
 
-  <!-- 顶部导航 -->
-  <nav class="top-nav" id="top-nav"></nav>
-
-  <!-- 磁吸全屏滚动主容器 -->
-  <main class="snap-container" id="snap-container"></main>
-
-  <!-- Toast -->
-  <div class="toast" id="toast">已复制</div>
+<!-- ambient background -->
+<div class="ambient" aria-hidden="true">
+  <div class="sky sky--d0"></div>
+  <div class="sky sky--lake"></div>
+  <div class="sky sky--snow"></div>
+  <div class="sky sky--alert"></div>
+  <div class="orb orb--1"></div>
+  <div class="orb orb--2"></div>
+  <div class="grain"></div>
 </div>
 
-<script>
-// 每一屏的主题氛围色、光晕色、粒子色
-const SECTIONS = [
-  {
-    id: 'd0',
-    nav: 'D0 12/11',
-    bg: '#0c1122',
-    accent1: '#6366f1',
-    accent2: '#3b82f6',
-    particle: '147, 197, 253',
-    eyebrow: 'DAY 0 · 12月11日 周五晚',
-    badge: '错峰赴机场',
-    title: '夜奔人和站\n多睡1.5小时',
-    meta: ['🚇 地铁约1h15', '🏨 人和站附近(待定)', '👶 22:45前哄睡'],
-    nodes: [
-      { time: '20:30 前', title: '吃完晚饭、行李全部打包', info: '宝宝用品单独一包，提前给宝宝洗漱换好睡衣。', baby: '随身包备好奶瓶、水杯、尿不湿、安抚玩偶、小毯子。' },
-      { time: '21:00—22:15', title: '花地湾地铁站 → 3号线人和站', info: '推荐：1号线(公园前换2号线) → 嘉禾望岗换3号线北延段 → 人和站。', pitfall: '避开体育西路大客流；推车与大件行李走无障碍电梯。' },
-      { time: '22:15—22:45', title: '入住人和站附近酒店', info: '到店即向礼宾/前台预约明早 05:20 免费送 T2 班车。', pitfall: '务必确认 6 人+行李一趟车坐得下！22:45 前哄睡宝宝。' }
-    ]
-  },
-  {
-    id: 'd1',
-    nav: 'D1 12/12',
-    bg: '#0d1b2a',
-    accent1: '#0ea5e9',
-    accent2: '#f59e0b',
-    particle: '125, 211, 252',
-    eyebrow: 'DAY 1 · 12月12日 周六',
-    badge: '初见洱海',
-    title: '早班机抵大理\n海舌公园日落',
-    meta: ['✈️ CZ2039 06:50-09:45', '🚗 约80km / 2h10', '🏨 已订：大理阿奈耶'],
-    nodes: [
-      { time: '05:00—05:35', title: '起床 → 免费班车送达广州T2', info: '比原计划03:45起床多睡1h15，05:20乘班车约10分钟到T2。', baby: '直接抱上车，上飞机继续补觉。' },
-      { time: '05:35—09:45', title: '值机安检 → 飞往大理 CZ2039', info: '6人+婴儿车走人工柜台；起飞前30分钟截止值机。', pitfall: '广州—大理直飞班次少，误机基本等次日，早班机勿卡点！' },
-      { time: '10:20—11:05', title: '一嗨大理机场店取车（传祺M8）', info: '订单 1248351630，站内取还，支持蜂巢柜自助取钥匙。', pitfall: '绕车拍视频（四角/轮毂/玻璃/油表），装好儿童安全座椅，确认异地还车费为0。' },
-      { time: '11:05—14:40', title: '自驾抵湾桥阿奈耶 · 午餐与午睡', info: '走大丽路G214约50km/1h15。民宿一线海景，房间可看日出。', pitfall: '别跟导航钻进洱海生态廊道（禁机动车）。第一天不洗温泉、不喝酒，适应2000m海拔。' },
-      { time: '14:40—16:30', title: '喜洲古镇：严家大院+四方街+转角楼', info: '12月稻田已收割为冬小麦青苗，主打白族民居与现烤喜洲粑粑。', baby: '石板路推车颠，建议用背带；点菜说“宝宝吃，不放辣、少盐”。' },
-      { time: '16:45—18:35', title: '海舌公园看洱海、红嘴鸥与日落', info: '12月日落约18:20—18:35，看完日落再走。', baby: '半岛风大无遮挡，给宝宝戴帽子+防风外套，日落完立刻回车加衣。' }
-    ]
-  },
-  {
-    id: 'd2',
-    nav: 'D2 12/13',
-    bg: '#13182b',
-    accent1: '#ec4899',
-    accent2: '#6366f1',
-    particle: '244, 114, 182',
-    eyebrow: 'DAY 2 · 12月13日 周日',
-    badge: '环海东移',
-    title: '周城亲子扎染\n双廊枕海日落',
-    meta: ['🚗 约53km / 1h25', '🎨 周城扎染', '🏨 双廊(待定)'],
-    nodes: [
-      { time: '07:40—09:00', title: '露台看洱海日出 + 酒店早餐', info: '西岸面朝东，12月日出约07:55—08:10，宝宝睡到自然醒。', baby: '阿奈耶早餐口碑不错，路上可在喜洲买破酥粑粑当零食。' },
-      { time: '09:00—10:45', title: '周城村：白族扎染亲子体验', info: '约60—90分钟，参考50—120元/人。淡季建议提前半天电话预约。', baby: '2岁宝宝可选图案、按手印；染缸煮染由大人完成，看住孩子别碰热水锅。' },
-      { time: '10:45—12:10', title: '环海东路 → 双廊外围停车场', info: '约35km/50分钟。上关段12月东北季风大、横风明显，控制车速。', pitfall: '双廊核心区24h交通管制！导航设“双廊北入口停车场”，提前约客栈电瓶车接行李。' },
-      { time: '12:10—14:45', title: '观海午餐 + 宝宝午睡', info: '尝洱海酸辣鱼/铜锅鱼；宝宝吃清蒸鱼(挑刺)、蒸蛋、鱼汤泡饭。', baby: '13:15—14:45 客栈午睡，大人轮流去海边拍照，别都走开。' },
-      { time: '14:45—18:35', title: '双廊古镇 + 玉几岛 + 等日落', info: '太阳宫/月亮宫外景拍照即可；18:20—18:35 西望苍山晚霞。', pitfall: '玉几岛有台阶，婴儿车不便；本次不去南诏风情岛（坐船太耗时）。' }
-    ]
-  },
-  {
-    id: 'd3',
-    nav: 'D3 12/14',
-    bg: '#0f1f24',
-    accent1: '#14b8a6',
-    accent2: '#3b82f6',
-    particle: '94, 234, 212',
-    eyebrow: 'DAY 3 · 12月14日 周一',
-    badge: '奔向雪山',
-    title: '大丽高速北上\n白沙与束河古镇',
-    meta: ['🚗 约155km / 2h30', '🎫 古城维护费¥250', '🏨 束河/白沙(连住2晚)'],
-    nodes: [
-      { time: '07:30—09:15', title: '双廊晨景 + 退房装车', info: '前一晚约好08:30客栈接驳行李到外围停车场，预留30分钟不卡点。', pitfall: '清晨双廊人少光线好，适合拍全家福。' },
-      { time: '09:15—11:45', title: '大丽高速：双廊 → 白沙/束河', info: '全行程唯一长途日（约155km）。09:00后出发避开清晨山雾。', pitfall: '隧道多、长下坡多，不跟大车、不空挡滑行；中途服务区停1次让宝宝活动。' },
-      { time: '11:45—14:40', title: '纳西午餐 + 宝宝午睡', info: '优先住束河北门附近（停车吃饭方便）。', pitfall: '新规：2025年8月起白沙/束河强制查验古城维护费（50元/成人，宝宝免），带身份证！' },
-      { time: '14:40—17:50', title: '白沙古镇 + 束河古镇慢逛', info: '白沙看玉龙雪山视角极佳；束河青龙桥、九鼎龙潭比大研安静。', baby: '丽江海拔2400m，第一晚别洗太久热水澡、多喝水。' },
-      { time: '18:15—20:00', title: '束河腊排骨火锅 + 备战D4', info: '带娃选电锅不选炭火，点清汤锅底给宝宝涮菜。', pitfall: '今晚务必向客栈预订D4 06:30路早，备好羽绒服、氧气瓶、证件！' }
-    ]
-  },
-  {
-    id: 'd4',
-    nav: 'D4 12/15',
-    bg: '#10192b',
-    accent1: '#38bdf8',
-    accent2: '#a855f7',
-    particle: '186, 230, 253',
-    eyebrow: 'DAY 4 · 12月15日 周二',
-    badge: '玉龙雪山',
-    title: '冰川4506米\nAB分组会合蓝月谷',
-    meta: ['🏔️ 7-8℃温差', '🤝 10:45 蓝月谷会合', '🏨 束河/白沙(连住)'],
-    isD4: true,
-    groups: {
-      A: [
-        { time: '06:45—07:55', title: '路早出发 → 甘海子游客中心', info: '约25-30km/35-40分钟。记住停车场区域编号并拍照！', pitfall: '大索道实名限流，需刷身份证原件。' },
-        { time: '07:55—09:10', title: '租棉衣/买氧气 → 环保车赴大索道下站', info: '棉衣约50元/件，氧气约20-30元/瓶，不必从市区背。', pitfall: '环保车一人一座，宝宝虽免票但必须报人数预留车位！' },
-        { time: '09:10—10:10', title: '乘大索道登顶 4506m 冰川公园', info: '索道约10分钟，平台上慢走、拍照、吸氧，停留40—50分钟。', pitfall: '头晕恶心立即吸氧下撤；高血压/心脏病/严重贫血勿上。' },
-        { time: '10:45—12:00', title: '下山赴蓝月谷与 B 组会合', info: '10:45 蓝月谷会合拍全家福！可坐电瓶车减少步行。', pitfall: '景区信号一般，约定“找不到就回游客中心(12:10午餐)”。' },
-        { time: '12:10—14:50', title: '游客中心午餐 → 返程回酒店', info: '14:10必须上车返程（若看《印象丽江》则顺延，18:00前返店）。', pitfall: 'D4晚是最后采购伴手礼机会，明早无逛街时间。' }
-      ],
-      B: [
-        { time: '06:45—07:55', title: '路早出发 → 甘海子游客中心', info: '与A组同车前往。宝宝多穿一层：羽绒+抓绒+帽子+手套。', baby: '带好宝宝粥、温水保温杯、折叠伞车及户口本/出生证明复印件。' },
-        { time: '07:55—09:10', title: '环保车 → 云杉坪索道下站', info: '先爬高后降海拔，错开排队高峰。', baby: '环保车一人一座，提前报人数留位；伞车可折叠上环保车。' },
-        { time: '09:10—10:10', title: '云杉坪索道(3200m) 栈道漫步', info: '索道约5-8分钟（约60元/人，1.2m以下免）。', baby: '不跑跳、不在山上睡觉！若宝宝蔫/嗜睡/嘴唇发紫，立刻下撤。' },
-        { time: '10:45—12:00', title: '下山赴蓝月谷与 A 组会合', info: '海拔降至2800m更轻松，一起逛白水河、拍全家福。', baby: '高原中午紫外线强，给宝宝涂儿童防晒霜、戴墨镜/遮阳帽。' },
-        { time: '12:10—14:50', title: '游客中心午餐 → 车上补觉返店', info: '宝宝先吃自带粥/面条，14:10随车返程，车上/背带里午睡。', pitfall: '今晚把所有行李打包好，明早06:30起床赶早班机。' }
-      ]
-    }
-  },
-  {
-    id: 'd5',
-    nav: 'D5 12/16',
-    bg: '#1c141d',
-    accent1: '#f97316',
-    accent2: '#ec4899',
-    particle: '253, 186, 116',
-    eyebrow: 'DAY 5 · 12月16日 周三',
-    badge: '满载返程',
-    title: '三义机场还车\n飞回温暖广州',
-    meta: ['🚗 约38km / 1h', '🔑 09:30 硬性还车', '✈️ CZ6604 10:45-13:05'],
-    nodes: [
-      { time: '06:30—07:50', title: '起床路早 → 退房装车出发', info: '前一晚已打包，07:50准时从束河/白沙出发赴机场。', pitfall: '检查证件、充电器、宝宝用品、伴手礼别落房间！' },
-      { time: '07:50—09:20', title: '自驾赴三义机场 + 一嗨还车', info: '09:30是硬性还车时间。机场附近加满油，站内还车验车签字。', pitfall: '核对结算单异地还车费应为0；违章押金2000元30天后退。' },
-      { time: '09:25—10:45', title: '值机托运 → 登机返穗 CZ6604', info: '10:15截止值机，走人工柜台。母婴室换尿布冲奶。', baby: '起降时让宝宝喝水或吃小零食缓解耳压。13:05抵广州T2！' }
-    ]
-  },
-  {
-    id: 'budget',
-    nav: '💰 预算',
-    bg: '#111815',
-    accent1: '#10b981',
-    accent2: '#eab308',
-    particle: '110, 231, 183',
-    eyebrow: 'BUDGET · 6人 5天4夜',
-    badge: '不含购物',
-    title: '全程费用估算\n2.4万—2.8万元',
-    meta: ['✈️ 机票已出', '🚗 租车已订', '🏨 住宿1晚已订/3晚待定'],
-    type: 'budget'
-  },
-  {
-    id: 'todo',
-    nav: '✅ 待办',
-    bg: '#121324',
-    accent1: '#8b5cf6',
-    accent2: '#06b6d4',
-    particle: '196, 181, 253',
-    eyebrow: 'CHECKLIST · 本地持久化',
-    badge: '自动保存',
-    title: '行前待办清单\n勾选即存本地',
-    meta: ['💾 localStorage 持久化', '📱 离线可用'],
-    type: 'todo'
-  },
-  {
-    id: 'sos',
-    nav: '🆘 应急',
-    bg: '#211014',
-    accent1: '#ef4444',
-    accent2: '#f59e0b',
-    particle: '252, 165, 165',
-    eyebrow: 'EMERGENCY · 一键复制',
-    badge: '安全第一',
-    title: '应急电话与\n高原处置卡',
-    meta: ['📋 点击号码一键复制', '🏥 医院/租车/救援'],
-    type: 'sos'
-  }
-];
+<div class="prog" aria-hidden="true"><i id="progFill"></i></div>
 
-const BUDGET_ITEMS = [
-  { name: '机票（6人·已出票）', sub: 'CZ2039 广州-大理 / CZ6604 丽江-广州', amt: '¥11,610', paid: true },
-  { name: '租车（7座MPV·已订）', sub: '一嗨 传祺M8大师 3天23小时（含基础险）', amt: '¥1,000', paid: true },
-  { name: '异地还车费', sub: '大理取—丽江三义还（一嗨官方免）', amt: '¥0', paid: true },
-  { name: '住宿（3间×4晚）', sub: 'D1阿奈耶已订；D2双廊+D3-D4束河待定', amt: '¥4,200—10,800', paid: false },
-  { name: '玉龙雪山门票与索道', sub: '进山100×5 + 环保车20×6 + 大索道140×3 + 云杉坪60×2', amt: '约 ¥1,160', paid: false },
-  { name: '丽江古城维护费', sub: '50元×5位成人（1.2m以下宝宝免）', amt: '¥250', paid: false },
-  { name: '餐饮（5天6人）', sub: '400—650元/天（部分酒店含早）', amt: '¥2,000—3,250', paid: false },
-  { name: '油费 + 过路 + 停车', sub: '全程约550-600km / 大丽高速 / 景区停车', amt: '¥580—900', paid: false },
-  { name: '保险 + 杂费', sub: '旅游意外+租车全险+氧气瓶+棉衣+送机', amt: '¥600—1,100', paid: false }
-];
+<nav class="dock" id="dock" aria-label="页面导航">
+  <a href="#s0" class="is-on">D0</a>
+  <a href="#s1">D1</a>
+  <a href="#s2">D2</a>
+  <a href="#s3">D3</a>
+  <a href="#s4">D4</a>
+  <a href="#s5">D5</a>
+  <a href="#s6">预算</a>
+  <a href="#s7">待办</a>
+  <a href="#s8">应急</a>
+</nav>
 
-const TODO_GROUPS = [
-  {
-    title: '出发前 10 天（12/2—12/4）',
-    items: [
-      { id: 't1', text: '打一嗨客服400-888-6608：确认儿童安全座椅、第三排安全带、异地还车费为0' },
-      { id: 't2', text: '核对6人机票姓名/票号/儿童票种，尽量选连座' },
-      { id: 't3', text: '订余下3晚酒店：D0人和站(含05:20送T2班车)、D2双廊(问停车与接行李)、D3-D4束河连住' }
-    ]
-  },
-  {
-    title: '出发前 7 天（12/5—12/7）',
-    items: [
-      { id: 't4', text: '“丽江旅游集团”小程序抢D4 09:00-09:30大索道票(A组3人) + 云杉坪(B组2人)' },
-      { id: 't5', text: '购买旅游意外险（含高原/自驾）+ 租车尊享全险' },
-      { id: 't6', text: '若一嗨不提供安全座椅，自备便携式安全座椅' }
-    ]
-  },
-  {
-    title: '出发前 3 天（12/8—12/10）',
-    items: [
-      { id: 't7', text: '线上购买玉龙雪山门票/环保车票（务必报宝宝人数预留车位）' },
-      { id: 't8', text: '备齐氧气瓶、儿童防晒霜、帽子/手套/围巾/厚袜、美林退烧药' },
-      { id: 't9', text: '下载云南离线地图、预约码截图、证件复印件分开放' },
-      { id: 't10', text: '确认D0人和站酒店 05:20 免费送机班车（6人+行李一趟坐得下）' }
-    ]
-  },
-  {
-    title: '出发前 1 天（12/11）',
-    items: [
-      { id: 't11', text: '打包行李，宝宝用品单独一包，充电宝充满' },
-      { id: 't12', text: '21:00 花地湾地铁出发 → 人和站酒店，22:45前哄睡宝宝' }
-    ]
-  }
-];
+<main class="deck" id="deck">
 
-const SOS_ITEMS = [
-  { title: '急救中心', sub: '高原重度不适/意识模糊立即拨打', copy: '120' },
-  { title: '报警电话', sub: '交通事故/紧急求助', copy: '110' },
-  { title: '一嗨租车客服', sub: '订单号：1248351630（传祺M8）', copy: '400-888-6608' },
-  { title: '旅游投诉 / 咨询', sub: '云南省政务/文旅服务热线', copy: '12345' },
-  { title: '全国旅游热线', sub: '景区/消费维权', copy: '12301' },
-  { title: '大理州人民医院', sub: '大理市下关（导航直达）', copy: '大理州人民医院' },
-  { title: '丽江市人民医院', sub: '丽江市古城区福慧路（导航直达）', copy: '丽江市人民医院' }
-];
+  <!-- ============ D0 ============ -->
+  <section class="screen" id="s0">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">00</span>
+      <p class="kicker"><span class="bar"></span>D0 · 12.11 周五 · 出发前夜</p>
+      <h1 class="title">暖夜灯火</h1>
+      <p class="lede">花地湾 → 人和站。把明早 05:00 起床这件事，提前一晚在地铁尽头安顿好。</p>
+      <ul class="facts">
+        <li>地铁约 1h15</li>
+        <li>22:45 哄睡</li>
+        <li>明早 05:00 起</li>
+      </ul>
+    </header>
 
-// 渲染时间轴节点
-function renderNodes(nodes) {
-  return nodes.map((n, idx) => `
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="node-card ${idx === 0 ? 'open' : ''}" onclick="toggleNode(this)">
-        <div class="node-head">
-          <div>
-            <div class="node-time">${n.time}</div>
-            <div class="node-title">${n.title}</div>
-          </div>
-          <div class="node-chevron">▾</div>
+    <div class="panel">
+      <div class="panel__hd"><span>今晚节奏</span><span>点按展开避坑</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">20:30</span>
+            <span><span class="node__t">打包收尾</span><span class="node__d">宝宝用品单独一包，提前洗漱</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>按“明天只拖箱子、不翻包”的标准打包：证件袋、宝宝包、随身包分三层，早上不用找东西。</p>
+            <p><span class="tagx tagx--b">宝宝</span>睡前少喝水、纸尿裤换好；明天要穿的衣服直接放在床边。</p>
+          </div></div></div>
         </div>
-        <div class="node-body">
-          <div class="node-body-inner">
-            <div class="node-details">
-              ${n.info ? `<div class="tag-row"><span class="tag-pill tag-info">行程</span><span>${n.info}</span></div>` : ''}
-              ${n.pitfall ? `<div class="tag-row"><span class="tag-pill tag-pitfall">避坑</span><span>${n.pitfall}</span></div>` : ''}
-              ${n.baby ? `<div class="tag-row"><span class="tag-pill tag-baby">宝宝</span><span>${n.baby}</span></div>` : ''}
-            </div>
-          </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">21:00</span>
+            <span><span class="node__t">花地湾地铁出发</span><span class="node__d">1 → 2 → 3 号线，避开体育西换乘</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">路线</span>1 号线（公园前换 2 号线）→ 嘉禾望岗换 3 号线北延段 → 人和站，约 22:15 到。晚高峰已过，但仍别在体育西换乘。</p>
+            <p><span class="tagx tagx--b">宝宝</span>推车和行李走无障碍电梯，别硬扛楼梯。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">22:15</span>
+            <span><span class="node__t">入住人和站酒店</span><span class="node__d">到店第一件事：预约 05:20 送机班车</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>酒店仍待定，唯一硬指标是含 <b>05:20 免费送 T2 班车</b>，且 6 人 + 行李一趟坐得下。到店就预约，别等早上。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF%E4%BA%BA%E5%92%8C%E7%AB%99&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 人和站</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">22:45</span>
+            <span><span class="node__t">熄灯，全体睡下</span><span class="node__d">比凌晨 03:45 起床多睡 1h15</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>安抚玩偶、小毯子放手边；夜里空调别开太低，明早抱起来就能走。</p>
+            <p>明早 05:00 起床 → 05:20 班车 → 05:35 到 T2。</p>
+          </div></div></div>
         </div>
       </div>
     </div>
-  `).join('');
-}
 
-// 渲染所有页面
-const navEl = document.getElementById('top-nav');
-const containerEl = document.getElementById('snap-container');
+    <div class="panel hotel">
+      <span class="tag tag--todo">待定 · D0</span>
+      <h3>人和站附近酒店</h3>
+      <p class="hotel__addr">选店只看一条：含 05:20 免费送 T2 班车 · 6 人 + 行李一趟装得下</p>
+      <div class="hotel__foot">
+        <span class="hotel__meta">落地步行可达地铁 3 号线人和站</span>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF%E4%BA%BA%E5%92%8C%E7%AB%99&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航</a>
+      </div>
+    </div>
 
-navEl.innerHTML = SECTIONS.map((s, i) => `
-  <button class="nav-pill ${i === 0 ? 'active' : ''}" data-index="${i}" onclick="scrollToSection(${i})">${s.nav}</button>
-`).join('');
+    <div class="panel">
+      <div class="panel__hd"><span>今晚地点</span><span>高德地图 · 点击导航</span></div>
+      <div class="chips">
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF%E4%BA%BA%E5%92%8C%E7%AB%99&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener" title="在高德地图搜索 广州地铁3号线人和站"><span class="amap__pin">📍</span>广州地铁 3 号线人和站</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BAT2%E8%88%AA%E7%AB%99%E6%A5%BC&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener" title="在高德地图搜索 广州白云机场T2航站楼"><span class="amap__pin">📍</span>广州白云机场 T2</a>
+      </div>
+    </div>
+  </section>
 
-containerEl.innerHTML = SECTIONS.map((s, i) => {
-  let bodyHtml = '';
-  if (s.isD4) {
-    bodyHtml = `
-      <div class="glass-panel">
-        <div class="segment-control">
-          <button class="segment-btn active" onclick="switchD4Group('A', this)">A组 · 3人 4506m大索道</button>
-          <button class="segment-btn" onclick="switchD4Group('B', this)">B组 · 2大+娃 云杉坪</button>
+  <!-- ============ D1 ============ -->
+  <section class="screen" id="s1">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">01</span>
+      <p class="kicker"><span class="bar"></span>D1 · 12.12 周六 · 晴</p>
+      <h1 class="title">初见洱海</h1>
+      <p class="lede">广州 → 大理 → 湾桥。落地取车，穿过大丽路，赶一场 18:20 的海舌日落。</p>
+      <ul class="facts">
+        <li>车程约 80km</li>
+        <li>日落 18:20</li>
+        <li>住 湾桥 · 已订</li>
+      </ul>
+    </header>
+
+    <div class="panel">
+      <div class="panel__hd"><span>今日节奏</span><span>点按时段展开</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">05:00</span>
+            <span><span class="node__t">起床 · 班车 · 值机</span><span class="node__d">05:35 到 T2，6 人 + 婴儿车走人工柜台</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>儿童/婴儿票必须柜台办理，证件袋随身别托运。广州—大理每天直飞班次少，误机基本等次日，早班机不卡点。</p>
+            <p><span class="tagx tagx--b">宝宝</span>抱上送机班车、上飞机继续补觉；随身包备奶瓶、尿不湿、安抚玩偶、小毯子。</p>
+          </div></div></div>
         </div>
-        <div class="panel-scroll" id="d4-timeline">
-          ${renderNodes(s.groups.A)}
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">06:50</span>
+            <span><span class="node__t">CZ2039 广州 T2 → 大理</span><span class="node__d">约 2h55 · 09:45 落地</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>起降时喂水或吃小零食缓解耳压；机上能睡就睡，落地才有精神看海。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">10:20</span>
+            <span><span class="node__t">一嗨取车 · 传祺 M8</span><span class="node__d">订单 1248351630 · 站内取还</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>绕车拍视频：四角、轮毂、玻璃、油量、里程；装安全座椅、确认异地还车已录入、记门店电话。免车辆押金，违章押金 2000 元。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E4%B8%80%E5%97%A8%E7%A7%9F%E8%BD%A6%E5%A4%A7%E7%90%86%E6%9C%BA%E5%9C%BA%E5%BA%97&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 一嗨大理机场店</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">11:05</span>
+            <span><span class="node__t">自驾去湾桥</span><span class="node__d">50km / 约 1h15，走大丽路 G214</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>导航设“大理阿奈耶·海景花园度假别院”。别跟导航钻进洱海生态廊道——禁止机动车，酒店车停自己院子/门口停车场。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E5%A4%A7%E7%90%86%E9%98%BF%E5%A5%88%E8%80%B6%C2%B7%E6%B5%B7%E6%99%AF%E8%8A%B1%E5%9B%AD%E5%BA%A6%E5%81%87%E5%88%AB%E9%99%A2&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 阿奈耶</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">12:20</span>
+            <span><span class="node__t">午餐 · 入住 · 午睡</span><span class="node__d">13:10—14:40 宝宝午睡，房间没好先寄存</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>民宿海景餐厅可提前问；点蒸蛋、清汤米线。第一天上约 2000m，不洗温泉、不剧烈运动、不喝酒。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">15:00</span>
+            <span><span class="node__t">喜洲古镇</span><span class="node__d">严家大院 + 四方街 + 转角楼</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>石板路推车颠，建议背带；严家大院参考 30 元。12 月稻田已收割，<b>不是金色稻浪</b>，看点是白族民居、洱海和红嘴鸥。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 喜洲古镇</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">16:45</span>
+            <span><span class="node__t">海舌公园日落</span><span class="node__d">日落约 18:20—18:35，风大无遮挡</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>停车场到海舌岛 1.5—2km，可坐观光车；看完日落立刻回车上加衣。闭园就改喜洲村东侧洱海边看日落。</p>
+            <p><span class="tagx tagx--b">宝宝</span>帽子 + 防风外套必带；风大时用背带裹紧，别让他在栈道上自己跑。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E6%B5%B7%E8%88%8C%E5%85%AC%E5%9B%AD&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 海舌公园</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">19:00</span>
+            <span><span class="node__t">晚餐 · 回酒店</span><span class="node__d">喜洲四方街现烤粑粑，20:00 返程</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>环海西路夜路照明差，慢开、开大灯；问前台明早日出时间和早餐时间。</p>
+            <p><span class="tagx tagx--b">宝宝</span>点菜说“宝宝吃，不放辣椒、少盐”；乳扇偏硬少给，粑粑撕小块。</p>
+          </div></div></div>
         </div>
       </div>
-    `;
-  } else if (s.type === 'budget') {
-    bodyHtml = `
-      <div class="glass-panel">
-        <div class="panel-scroll">
-          <div class="budget-hero">
-            <div>
-              <div class="budget-total-label">常规舒适档预计总花费（6人）</div>
-              <div class="budget-total-num">¥24,000 — 28,000</div>
-            </div>
-            <span class="tag-pill tag-info">已付 ¥12,610</span>
-          </div>
-          <div class="budget-list">
-            ${BUDGET_ITEMS.map(b => `
-              <div class="budget-row">
-                <div>
-                  <div class="budget-name">${b.name}</div>
-                  <div class="budget-sub">${b.sub}</div>
-                </div>
-                <div class="budget-amt ${b.paid ? 'paid' : ''}">${b.amt}</div>
-              </div>
-            `).join('')}
-          </div>
+    </div>
+
+    <div class="panel hotel">
+      <span class="tag">已订 · 第 1 晚</span>
+      <h3>阿奈耶 · 海景花园度假别院</h3>
+      <p class="hotel__addr">大理市湾桥镇石岭村委会七社 044 号 · 洱海 S 湾生态廊道 · 房间面朝东，可看日出</p>
+      <div class="hotel__foot">
+        <span class="hotel__meta">到店约 12:20 · 确认停车位 / 婴儿床 / 电热毯</span>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%A4%A7%E7%90%86%E9%98%BF%E5%A5%88%E8%80%B6%C2%B7%E6%B5%B7%E6%99%AF%E8%8A%B1%E5%9B%AD%E5%BA%A6%E5%81%87%E5%88%AB%E9%99%A2&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>今日地点</span><span>高德地图 · 点击导航</span></div>
+      <div class="chips">
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BAT2%E8%88%AA%E7%AB%99%E6%A5%BC&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>白云机场 T2</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%A4%A7%E7%90%86%E5%87%A4%E4%BB%AA%E6%9C%BA%E5%9C%BA&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>大理凤仪机场</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E4%B8%80%E5%97%A8%E7%A7%9F%E8%BD%A6%E5%A4%A7%E7%90%86%E6%9C%BA%E5%9C%BA%E5%BA%97&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>一嗨租车机场店</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%A4%A7%E7%90%86%E9%98%BF%E5%A5%88%E8%80%B6%C2%B7%E6%B5%B7%E6%99%AF%E8%8A%B1%E5%9B%AD%E5%BA%A6%E5%81%87%E5%88%AB%E9%99%A2&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>阿奈耶</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>喜洲古镇</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E6%B5%B7%E8%88%8C%E5%85%AC%E5%9B%AD&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>海舌公园</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D2 ============ -->
+  <section class="screen" id="s2">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">02</span>
+      <p class="kicker"><span class="bar"></span>D2 · 12.13 周日 · 环海</p>
+      <h1 class="title">洱海东移</h1>
+      <p class="lede">湾桥 → 周城 → 双廊。一天看三次光：07:55 日出、白族扎染的蓝、18:20 的双廊晚霞。</p>
+      <ul class="facts">
+        <li>车程约 53km</li>
+        <li>日出 07:55</li>
+        <li>日落 18:20</li>
+      </ul>
+    </header>
+
+    <div class="panel">
+      <div class="panel__hd"><span>今日节奏</span><span>点按时段展开</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">07:40</span>
+            <span><span class="node__t">房间看日出 · 早餐</span><span class="node__d">西岸面朝东，宝宝睡到自然醒</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p>12 月日出约 07:55—08:10，出发前查天气 App；民宿早餐口碑不错，提前问开餐时间。</p>
+            <p><span class="tagx tagx--b">宝宝</span>露台风大，看日出给裹条毯子，别穿着睡衣出去吹。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">09:00</span>
+            <span><span class="node__t">去周城 · 扎染体验</span><span class="node__d">18km / 35 分钟，宝宝可以按手印</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>淡季提前半天电话预约体验，避免师傅不在；染缸、煮染由大人操作，看住孩子别碰热水锅。做好的方巾可让店家快递回家。</p>
+            <p>车程会路过喜洲，顺序就是酒店 → 周城 → 双廊，别先折去双廊。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E5%91%A8%E5%9F%8E%E6%9D%91&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 周城村</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">10:45</span>
+            <span><span class="node__t">环海东路 → 双廊</span><span class="node__d">35km / 50 分钟，上关段横风明显</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>12 月东北季风大，控速、别贴着湖边停车；导航直接设“双廊古镇北入口停车场”，别设客栈门口。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">11:40</span>
+            <span><span class="node__t">停车 · 客栈接驳行李</span><span class="node__d">核心区 24h 交通管制，车进不去</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>订房第一句就问“有没有合作停车场、能不能到外围停车场接行李”。行李让客栈接，宝宝用背带，别自己搬一段路。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E5%8F%8C%E5%BB%8A%E5%8F%A4%E9%95%87%E5%8C%97%E5%85%A5%E5%8F%A3%E5%81%9C%E8%BD%A6%E5%9C%BA&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 双廊北入口停车场</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">12:10</span>
+            <span><span class="node__t">午餐 · 宝宝午睡</span><span class="node__d">观海位洱海鱼，13:15—14:45 午睡</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>清汤米线/蒸蛋；大人轮流去海边拍照，别都走开。下午 4 点后先订好观海位晚餐。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">14:45</span>
+            <span><span class="node__t">双廊古镇 · 玉几岛</span><span class="node__d">主街 → 海边栈道 → 玉几岛</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>玉几岛有台阶，婴儿车不方便；太阳宫/月亮宫是私人场所，外景拍照即可。南诏风情岛本次不安排——坐船来回 1.5h，会挤掉午睡。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">16:40</span>
+            <span><span class="node__t">等日落 · 晚餐</span><span class="node__d">西望苍山晚霞，18:20—18:35</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>风大，披防风毯；看完日落再回餐厅，别让孩子在风口等。</p>
+            <p>20:30 回酒店早睡，明天 155km 长途。</p>
+          </div></div></div>
         </div>
       </div>
-    `;
-  } else if (s.type === 'todo') {
-    bodyHtml = `
-      <div class="glass-panel">
-        <div class="panel-scroll">
-          <div class="todo-progress-wrap">
-            <div class="todo-progress-head">
-              <span>行前准备进度</span>
-              <span id="todo-count">0 / 12</span>
-            </div>
-            <div class="todo-bar-bg"><div class="todo-bar-fill" id="todo-bar"></div></div>
-          </div>
-          <div id="todo-list-root"></div>
+    </div>
+
+    <div class="panel hotel">
+      <span class="tag tag--todo">待定 · 第 2 晚</span>
+      <h3>双廊古镇 · 临海客栈</h3>
+      <p class="hotel__addr">北口 / 大建旁村一带临海一线，离外围停车场近 · 预算 400—900 元/间</p>
+      <div class="hotel__foot hotel__foot--stack">
+        <span class="hotel__meta">必查：合作停车场 + 到外围接行李 + 暖气</span>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%8F%8C%E5%BB%8A%E5%8F%A4%E9%95%87%E5%8C%97%E5%85%A5%E5%8F%A3%E5%81%9C%E8%BD%A6%E5%9C%BA&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 双廊北口</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>今日地点</span><span>高德地图 · 点击导航</span></div>
+      <div class="chips">
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%91%A8%E5%9F%8E%E6%9D%91&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>周城村（扎染）</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%8F%8C%E5%BB%8A%E5%8F%A4%E9%95%87%E5%8C%97%E5%85%A5%E5%8F%A3%E5%81%9C%E8%BD%A6%E5%9C%BA&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>双廊北入口停车场</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>喜洲古镇</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D3 ============ -->
+  <section class="screen" id="s3">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">03</span>
+      <p class="kicker"><span class="bar"></span>D3 · 12.14 周一 · 长途</p>
+      <h1 class="title">奔向雪山</h1>
+      <p class="lede">双廊 → 大丽高速 → 白沙 → 束河。全行程唯一长途日，也是雪山在车窗外第一次出现的一天。</p>
+      <ul class="facts">
+        <li>车程约 155km</li>
+        <li>海拔 2400m</li>
+        <li>连住 2 晚</li>
+      </ul>
+    </header>
+
+    <div class="panel">
+      <div class="panel__hd"><span>今日节奏</span><span>点按时段展开</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">07:30</span>
+            <span><span class="node__t">早餐 · 打包路上吃的</span><span class="node__d">面包水果装袋，服务区不用买</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>保温杯灌满温水，带小饼干；车上别吃太饱，防晕车。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">08:40</span>
+            <span><span class="node__t">退房 · 装车</span><span class="node__d">前一晚约好 08:30 接行李，别卡点</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>预留 20—30 分钟给客栈接驳到外围停车场；行李、婴儿车清点一遍再走。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">09:15</span>
+            <span><span class="node__t">大丽高速 → 丽江</span><span class="node__d">150—160km / 2h15—2h45，隧道多</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>隧道多、长下坡多，别跟大车、不空挡滑行；12 月清晨山区易起雾，09:00 后出发更稳。中途服务区停一次，换尿布、活动。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">11:45</span>
+            <span><span class="node__t">到店 · 午餐 · 午睡</span><span class="node__d">房间没好先寄存，午睡改大堂/车上</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p>纳西菜：腊排骨、纳西烤鱼、鸡豆凉粉、丽江粑粑；宝宝吃不辣的鸡豆凉粉和清汤米线。</p>
+            <p><span class="tagx tagx--b">宝宝</span>13:10—14:40 午睡，大人也补一觉，D4 要早起。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">14:40</span>
+            <span><span class="node__t">白沙古镇</span><span class="node__d">白沙壁画 + 雪山街景，看玉龙视角最好</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>车停镇口停车场步行入镇；壁画参考 30 元。白沙更安静、餐饮少，束河吃饭停车更方便。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E7%99%BD%E6%B2%99%E5%8F%A4%E9%95%87&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 白沙古镇</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">16:25</span>
+            <span><span class="node__t">束河古镇</span><span class="node__d">青龙桥 · 九鼎龙潭 · 四方听音</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>比大研安静，适合带娃；部分客栈在巷子里，车开不进去，订房问清“最近停车点走几分钟”。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%95%87%E5%8C%97%E9%97%A8&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 束河古镇北门</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">18:15</span>
+            <span><span class="node__t">腊排骨火锅 · 备雪山</span><span class="node__d">订 06:30 路早，羽绒服手套今晚备好</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>带娃选电锅不选炭火；点清汤锅底给宝宝涮菜。</p>
+            <p>回店检查：D4 票务、证件、保暖衣物、氧气瓶；向客栈订 06:30 路早。</p>
+          </div></div></div>
         </div>
       </div>
-    `;
-  } else if (s.type === 'sos') {
-    bodyHtml = `
-      <div class="glass-panel">
-        <div class="panel-scroll">
-          <div class="sos-grid">
-            ${SOS_ITEMS.map(item => `
-              <div class="sos-card">
-                <div>
-                  <div class="sos-title">${item.title}</div>
-                  <div class="sos-sub">${item.sub}</div>
-                </div>
-                <button class="copy-btn" onclick="copyText('${item.copy}')">复制 ${item.copy.length > 8 ? '' : item.copy}</button>
-              </div>
-            `).join('')}
-          </div>
-          <div style="margin-top:12px; padding:12px; border-radius:14px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.28); font-size:12px; line-height:1.55; color:#fecaca;">
-            <strong>👶 宝宝高反红线：</strong>若出现蔫、嗜睡、拒食、呕吐、嘴唇发紫，<strong>立即下撤到低海拔</strong>，不吸氧硬扛、不继续行程，回丽江市区就医。
-          </div>
+    </div>
+
+    <div class="panel hotel">
+      <span class="tag tag--todo">待定 · 第 3—4 晚</span>
+      <h3>束河北门 / 白沙古镇</h3>
+      <p class="hotel__addr">首选束河北门（吃饭停车方便），次选白沙 · 两地相距 5—8km · 350—800 元/间</p>
+      <div class="hotel__foot hotel__foot--stack">
+        <span class="hotel__meta">必查：免费停车、暖气、安静、离雪山出发路线近</span>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%95%87%E5%8C%97%E9%97%A8&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 束河北门</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>今日地点</span><span>高德地图 · 点击导航</span></div>
+      <div class="chips">
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E7%99%BD%E6%B2%99%E5%8F%A4%E9%95%87&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>白沙古镇</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%95%87%E5%8C%97%E9%97%A8&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>束河古镇北门</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D4 ============ -->
+  <section class="screen" id="s4">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">04</span>
+      <p class="kicker"><span class="bar"></span>D4 · 12.15 周二 · 雪山</p>
+      <h1 class="title">雪山之上</h1>
+      <p class="lede">A 组上 4506m 冰川公园，B 组在 3200m 云杉坪。10:45，蓝月谷会合，拍全家福。</p>
+      <ul class="facts">
+        <li>车程约 60km</li>
+        <li>4506m</li>
+        <li>10:45 会合</li>
+      </ul>
+    </header>
+
+    <div class="seg" role="tablist" aria-label="玉龙雪山分组">
+      <button type="button" class="is-on" data-g="a" role="tab" aria-selected="true"><b>A 组</b> · 大索道 4506m</button>
+      <button type="button" data-g="b" role="tab" aria-selected="false"><b>B 组</b> · 云杉坪 3200m</button>
+    </div>
+
+    <div class="meet">
+      <div class="meet__row">
+        <div class="meet__t serif">10:45</div>
+        <div class="meet__b">
+          <b>蓝月谷 · 全家福</b>
+          <span>两组各自下山后乘环保车到蓝月谷，海拔降至约 2800m，会合后一起慢逛白水河。</span>
         </div>
       </div>
-    `;
-  } else {
-    bodyHtml = `
-      <div class="glass-panel">
-        <div class="panel-scroll">
-          ${renderNodes(s.nodes)}
+    </div>
+
+    <div class="panel" data-group="a">
+      <div class="panel__hd"><span>A 组 · 3 位成人</span><span>大索道实名分时段</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">06:45</span>
+            <span><span class="node__t">起床 · 路早</span><span class="node__d">前一晚订的 06:30 路早</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p>别空腹上山；保温杯灌满温水，随身带巧克力/面包。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">07:55</span>
+            <span><span class="node__t">甘海子取票 · 租棉衣</span><span class="node__d">棉衣约 50 元，氧气 20—30 元</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>氧气瓶、棉衣山下和山上都有，不必从丽江市区背上去；记住停车场编号、拍下车位。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 玉龙雪山游客中心</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">09:10</span>
+            <span><span class="node__t">大索道 → 4506m</span><span class="node__d">慢走、吸氧，平台停留 40—50 分钟</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>上平台后脚步放慢，不跑不跳；头晕/恶心立即吸氧、坐下，必要时坐索道下撤。有高血压、心脏病、严重贫血别上。</p>
+            <p><span class="tagx tagx--b">保暖</span>羽绒服 + 抓绒 + 手套 + 帽子 + 围巾，山上比古城低 7—8℃。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">10:10</span>
+            <span><span class="node__t">索道下山 → 环保车</span><span class="node__d">去蓝月谷，海拔降到约 2800m</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p>索道下站坐环保车到蓝月谷；手机保持有电，约定“找不到就回游客中心”。</p>
+          </div></div></div>
         </div>
       </div>
-    `;
-  }
+    </div>
 
-  return `
-    <section class="snap-section" data-index="${i}" id="sec-${s.id}">
-      <header class="hero-header">
-        <div class="day-eyebrow">
-          <span>${s.eyebrow}</span>
-          <span class="day-badge">${s.badge}</span>
+    <div class="panel" data-group="b" hidden>
+      <div class="panel__hd"><span>B 组 · 2 成人 + 宝宝</span><span>先上云杉坪，再降海拔</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">06:45</span>
+            <span><span class="node__t">起床 · 路早</span><span class="node__d">宝宝多穿一层，羽绒服 + 帽子</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>先在家/客栈换好尿布，山上母婴室有但排队；带一套干衣服。</p>
+          </div></div></div>
         </div>
-        <h1 class="hero-title">${s.title.replace('\n', '<br>')}</h1>
-        <div class="hero-meta">
-          ${s.meta.map(m => `<span class="meta-chip">${m}</span>`).join('')}
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">07:55</span>
+            <span><span class="node__t">甘海子取票 · 租棉衣</span><span class="node__d">和 A 组同行，08:40 分开坐环保车</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>1.2m 以下免票，但环保车一人一座，必须报人数预留车位。</p>
+          </div></div></div>
         </div>
-      </header>
-      ${bodyHtml}
-      <div class="swipe-hint">${i < SECTIONS.length - 1 ? '↑ 上滑切换下一屏' : '已到最后一屏 · 点击顶部导航快速跳转'}</div>
-    </section>
-  `;
-}).join('');
-
-// 交互逻辑：展开/收起时间节点
-window.toggleNode = function(card) {
-  card.classList.toggle('open');
-};
-
-// 交互逻辑：D4 AB 分组切换
-window.switchD4Group = function(group, btn) {
-  const btns = btn.parentElement.querySelectorAll('.segment-btn');
-  btns.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const d4Data = SECTIONS.find(s => s.id === 'd4');
-  const timeline = document.getElementById('d4-timeline');
-  timeline.innerHTML = renderNodes(d4Data.groups[group]);
-  timeline.scrollTop = 0;
-};
-
-// 交互逻辑：待办 localStorage 持久化
-const STORAGE_KEY = 'yunnan_trip_todos_v1';
-let todoState = {};
-try {
-  todoState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-} catch (e) { todoState = {}; }
-
-function renderTodos() {
-  const root = document.getElementById('todo-list-root');
-  if (!root) return;
-  let total = 0, done = 0;
-  root.innerHTML = TODO_GROUPS.map(g => {
-    const itemsHtml = g.items.map(it => {
-      total++;
-      const isDone = !!todoState[it.id];
-      if (isDone) done++;
-      return `
-        <div class="todo-item ${isDone ? 'done' : ''}" onclick="toggleTodo('${it.id}')">
-          <div class="todo-box">${isDone ? '✓' : ''}</div>
-          <div class="todo-text">${it.text}</div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">08:40</span>
+            <span><span class="node__t">云杉坪 3200m</span><span class="node__d">08:40—10:10，慢走、不久留、不跑跳</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>先爬高后降海拔，错开大索道排队；云杉坪栈道平缓，但海拔 3200m，别在山上睡觉、别奔跑。</p>
+            <p><span class="tagx tagx--b">宝宝信号</span>蔫、嗜睡、拒食、呕吐、嘴唇发紫 → 立刻下撤到低海拔，不硬扛，回丽江市区就医。</p>
+          </div></div></div>
         </div>
-      `;
-    }).join('');
-    return `<div class="todo-group-title">${g.title}</div>${itemsHtml}`;
-  }).join('');
-  document.getElementById('todo-count').textContent = `${done} / ${total}`;
-  document.getElementById('todo-bar').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
-}
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">10:10</span>
+            <span><span class="node__t">索道下山 → 环保车</span><span class="node__d">去蓝月谷，和 A 组会合</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>下山后加一件干衣；蓝月谷风大，背带裹紧。</p>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
 
-window.toggleTodo = function(id) {
-  todoState[id] = !todoState[id];
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todoState)); } catch (e) {}
-  renderTodos();
-};
-renderTodos();
+    <div class="panel">
+      <div class="panel__hd"><span>全员节奏</span><span>12:10 游客中心午餐</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">12:00</span>
+            <span><span class="node__t">回游客中心 · 午餐</span><span class="node__d">景区简餐或自带自热饭</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>先吃准备好的粥/面条；雪厨餐厅可用手机支付，1 楼有免费行李寄存。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">13:10</span>
+            <span><span class="node__t">甘海子草甸 · 可选演出</span><span class="node__d">《印象丽江》如当日有场次且宝宝状态好</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>演出约 70 分钟，户外冷且晒，只列可选；若看，返程按“结束 + 15 分钟”顺延，18:00 前回酒店。</p>
+            <p>景区 15:00 停止售票、16:00 停止入园，13:00 后不要再往山上加项目。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">14:10</span>
+            <span><span class="node__t">返程</span><span class="node__d">冬季天黑早、下山路滑，不因拍照拖延</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>车上补觉；回酒店 15:00—17:00 休息，17:00 后买伴手礼。</p>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
 
-// 交互逻辑：一键复制 + Toast
-let toastTimer = null;
-window.copyText = function(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast(`已复制：${text}`)).catch(() => fallbackCopy(text));
-  } else {
-    fallbackCopy(text);
-  }
-};
+    <details class="panel acc">
+      <summary><div class="panel__hd"><span>票务清单</span><span>约 ¥1,160</span></div></summary>
+      <div class="acc__bd">
+      <div class="kv"><b>进山门票</b><span>100 元 × 5 成人（宝宝 1.2m 以下免，必须报人数）</span></div>
+      <div class="kv"><b>环保车</b><span>20 元 × 6 人（含宝宝占座），甘海子换乘</span></div>
+      <div class="kv"><b>A 组索道</b><span>大索道 140 元 × 3，实名分时段，约 09:00—09:30</span></div>
+      <div class="kv"><b>B 组索道</b><span>云杉坪约 60 元 × 2（未核实，以小程序当日价为准）</span></div>
+      <div class="kv"><b>放票</b><span>提前 3—5 天关注“丽江旅游集团”小程序，放票即抢；抢不到选 08:30 或 10:00，时间轴前后挪 30 分钟</span></div>
+      </div>
+    </details>
 
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast(`已复制：${text}`); } catch (e) { showToast('复制失败，请长按'); }
-  document.body.removeChild(ta);
-}
+    <details class="panel acc">
+      <summary><div class="panel__hd"><span>高反处置</span><span>宝宝优先</span></div></summary>
+      <div class="acc__bd">
+      <div class="kv"><b>轻度</b><span>头胀、气短、心跳快 → 停下、慢呼吸、吸氧 3—5 分钟、喝温水</span></div>
+      <div class="kv"><b>中度</b><span>持续头痛、恶心呕吐 → 立即吸氧、下撤到 3000m 以下、景区医疗点测血氧</span></div>
+      <div class="kv"><b>重度</b><span>意识模糊、嘴唇发紫 → 立即下撤 + 拨打 120 / 景区救援，不要等</span></div>
+      <div class="kv"><b>停运</b><span>A 组改牦牛坪/云杉坪，按官方规则退改；12/16 早班机没有补窗口</span></div>
+      </div>
+    </details>
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
-}
+    <div class="panel">
+      <div class="panel__hd"><span>今日地点</span><span>高德地图 · 点击导航</span></div>
+      <div class="chips">
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>玉龙雪山游客中心（甘海子）</a>
+      </div>
+    </div>
+  </section>
 
-// 导航跳转
-window.scrollToSection = function(idx) {
-  const sec = containerEl.children[idx];
-  if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-};
+  <!-- ============ D5 ============ -->
+  <section class="screen" id="s5">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">05</span>
+      <p class="kicker"><span class="bar"></span>D5 · 12.16 周三 · 返程</p>
+      <h1 class="title">雪线以南</h1>
+      <p class="lede">束河 → 三义机场还车 → 广州。09:30 还车、10:15 值机截止，都是硬约束。</p>
+      <ul class="facts">
+        <li>车程约 38km</li>
+        <li>09:30 还车</li>
+        <li>10:45 起飞</li>
+      </ul>
+    </header>
 
-// 监听当前屏，同步切换氛围色、光晕与粒子色调
-let currentParticleRGB = SECTIONS[0].particle;
-const shell = document.getElementById('app-shell');
+    <div class="panel">
+      <div class="panel__hd"><span>今日节奏</span><span>点按时段展开</span></div>
+      <div class="timeline">
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">06:30</span>
+            <span><span class="node__t">起床 · 路早</span><span class="node__d">前一晚跟前台订好 07:00 早餐打包</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>抱上车继续睡，纸尿裤先换好；早餐带走路上吃。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">07:30</span>
+            <span><span class="node__t">退房 · 装车</span><span class="node__d">证件、充电器、伴手礼别落房间</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>最后检查一遍：证件袋、宝宝用品、伴手礼、充电器；房间抽屉和床头柜再看一眼。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">07:50</span>
+            <span><span class="node__t">出发 → 三义机场</span><span class="node__d">33—42km / 45—65 分钟，先确认油量</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>出发前确认油量够还车，不够就在机场附近加满并留小票；宁早到不卡点。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">08:45</span>
+            <span><span class="node__t">一嗨还车</span><span class="node__d">订单约定 09:30，提前 10 分钟到即可</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx">避坑</span>验车拍视频、留存结算单；异地还车费核对为 0；违章押金 2000 元，还车后 30 天无违章退。</p>
+            <p><a class="amap" href="https://uri.amap.com/search?keyword=%E4%B8%BD%E6%B1%9F%E4%B8%89%E4%B9%89%E6%9C%BA%E5%9C%BA&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航 · 丽江三义机场</a></p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">09:25</span>
+            <span><span class="node__t">值机 · 安检</span><span class="node__d">10:15 截止，6 人走人工柜台</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>候机去母婴室换尿布、冲奶；婴儿车可推到登机口（问航司）。</p>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="node" type="button" aria-expanded="false">
+            <span class="node__time">10:45</span>
+            <span><span class="node__t">CZ6604 丽江 → 广州</span><span class="node__d">13:05 落地 T2，下午就能到家</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="more"><div class="more__in"><div class="more__body">
+            <p><span class="tagx tagx--b">宝宝</span>起降喂水/吃零食；落地后提前约好接机或打车。</p>
+            <p>伴手礼在 D4 晚或机场买，D5 早上没有逛街时间。</p>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
 
-function applyTheme(idx) {
-  const s = SECTIONS[idx];
-  if (!s) return;
-  shell.style.setProperty('--bg-primary', s.bg);
-  shell.style.setProperty('--accent-1', s.accent1);
-  shell.style.setProperty('--accent-2', s.accent2);
-  currentParticleRGB = s.particle;
+    <div class="panel">
+      <div class="panel__hd"><span>今日地点</span><span>高德地图 · 点击导航</span></div>
+      <div class="chips">
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E4%B8%BD%E6%B1%9F%E4%B8%89%E4%B9%89%E6%9C%BA%E5%9C%BA&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>丽江三义机场</a>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%95%87%E5%8C%97%E9%97%A8&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>束河古镇北门</a>
+      </div>
+    </div>
+  </section>
 
-  const pills = navEl.querySelectorAll('.nav-pill');
-  pills.forEach((p, i) => {
-    p.classList.toggle('active', i === idx);
-    if (i === idx) {
-      p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  <!-- ============ BUDGET ============ -->
+  <section class="screen" id="s6">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">¥</span>
+      <p class="kicker"><span class="bar"></span>预算 · 6 人 · 5 天 4 夜</p>
+      <h1 class="title">钱花在哪</h1>
+      <p class="lede">机票和租车已经锁定，剩下的弹性几乎全在住宿。以下不含购物与伴手礼。</p>
+      <ul class="facts">
+        <li>已锁定 ¥12,610</li>
+        <li>可变 ¥9,090—17,960</li>
+        <li>合计 2.1—3.1 万</li>
+      </ul>
+    </header>
+
+    <div class="money-grid">
+      <div class="money">
+        <div class="money__k">机票 · 6 人</div>
+        <div class="money__v"><small>¥</small>11,610</div>
+        <div class="money__s">已出票 · CZ2039 / CZ6604</div>
+      </div>
+      <div class="money">
+        <div class="money__k">租车 · 7 座</div>
+        <div class="money__v"><small>¥</small>1,000</div>
+        <div class="money__s">已订 · 传祺 M8 · 3天23h</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>其余开销</span><span>区间估算</span></div>
+      <div class="line"><span class="line__n">异地还车费<i>大理取 · 丽江三义还，一嗨官方免</i></span><span class="line__v">0</span></div>
+      <div class="line"><span class="line__n">油费 + 过路费<i>全程约 550—600km</i></span><span class="line__v">480—700</span></div>
+      <div class="line"><span class="line__n">停车费<i>古镇/景区约 10 次</i></span><span class="line__v">100—200</span></div>
+      <div class="line"><span class="line__n">住宿<i>3 间 × 4 晚，第 1 晚已订</i></span><span class="line__v">4,200—10,800</span></div>
+      <div class="line"><span class="line__n">玉龙雪山门票 + 索道<i>门票 100×5 + 环保车 20×6 + 大索道 140×3 + 云杉坪 60×2</i></span><span class="line__v">约 1,160</span></div>
+      <div class="line"><span class="line__n">古城维护费<i>50 元 × 5 成人，365 天有效</i></span><span class="line__v">250</span></div>
+      <div class="line"><span class="line__n">其他门票<i>严家大院 / 白沙壁画等</i></span><span class="line__v">300—500</span></div>
+      <div class="line"><span class="line__n">餐饮<i>5 天，部分酒店含早</i></span><span class="line__v">2,000—3,250</span></div>
+      <div class="line"><span class="line__n">保险<i>旅游意外 + 租车补充全险</i></span><span class="line__v">200—400</span></div>
+      <div class="line"><span class="line__n">杂费<i>氧气、租棉衣、宝宝用品</i></span><span class="line__v">400—700</span></div>
+    </div>
+
+    <div class="total">
+      <div>
+        <div class="total__k">合计（不含购物）</div>
+        <div class="total__v">¥21,700—30,570</div>
+      </div>
+      <div class="total__s">常规舒适档<br>约 2.4—2.8 万</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>口径说明</span><span>以官方为准</span></div>
+      <div class="kv"><b>机票</b><span>按已出票总价 11,610 元计，不再做区间估算</span></div>
+      <div class="kv"><b>租车</b><span>按订单实际金额 1,000 元计，含基础保险</span></div>
+      <div class="kv"><b>住宿</b><span>最大弹性项：4,200—10,800 元都能住，贵在临海一线 / 雪山景观房</span></div>
+      <div class="kv"><b>省钱</b><span>住宿连住谈价；门票走官方渠道；雪山自带干粮和氧气（山下更便宜）</span></div>
+    </div>
+  </section>
+
+  <!-- ============ TODO ============ -->
+  <section class="screen" id="s7">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">✓</span>
+      <p class="kicker"><span class="bar"></span>待办 · 出发前 10 天 — D1</p>
+      <h1 class="title">把清单清空</h1>
+      <p class="lede">勾选状态保存在本机浏览器，刷新不丢。全部打完，就可以出发了。</p>
+    </header>
+
+    <div class="panel">
+      <div class="panel__hd"><span>完成度</span><span id="todoCount">0 / 21</span></div>
+      <div class="progress">
+        <div class="progress__bar"><span class="progress__fill" id="todoFill"></span></div>
+        <div class="progress__meta"><span id="todoPct">0%</span><span id="todoHint">逐项打勾</span></div>
+      </div>
+
+      <div class="group">
+        <p class="group__hd">出发前 10 天 · 12/2—12/4</p>
+        <label class="task"><input type="checkbox" data-id="t1"><span class="task__box"></span><span class="task__txt">打一嗨 400-888-6608：确认儿童安全座椅、第三排安全带、异地还车费为 0</span></label>
+        <label class="task"><input type="checkbox" data-id="t2"><span class="task__box"></span><span class="task__txt">核对 6 人机票姓名 / 票号 / 儿童票种，尽量选连座</span></label>
+        <label class="task"><input type="checkbox" data-id="t3"><span class="task__box"></span><span class="task__txt">订 D0 人和站酒店（唯一硬指标：05:20 免费送 T2 班车）</span></label>
+        <label class="task"><input type="checkbox" data-id="t4"><span class="task__box"></span><span class="task__txt">订双廊 1 晚：先问合作停车场 + 能否到外围接行李</span></label>
+        <label class="task"><input type="checkbox" data-id="t5"><span class="task__box"></span><span class="task__txt">订束河 / 白沙 2 晚（连住、免费停车、暖气、安静）</span></label>
+      </div>
+
+      <div class="group">
+        <p class="group__hd">出发前 7 天 · 12/5—12/7</p>
+        <label class="task"><input type="checkbox" data-id="t6"><span class="task__box"></span><span class="task__txt">关注「丽江旅游集团」小程序：A 组 3 人约 D4 09:00—09:30 大索道</span></label>
+        <label class="task"><input type="checkbox" data-id="t7"><span class="task__box"></span><span class="task__txt">B 组 2 人预约云杉坪索道（宝宝 1.2m 以下免，但必须报人数）</span></label>
+        <label class="task"><input type="checkbox" data-id="t8"><span class="task__box"></span><span class="task__txt">购买旅游意外险（含高原 / 自驾）+ 租车补充全险</span></label>
+        <label class="task"><input type="checkbox" data-id="t9"><span class="task__box"></span><span class="task__txt">一嗨不提供就自备便携安全座椅（可托运）</span></label>
+      </div>
+
+      <div class="group">
+        <p class="group__hd">出发前 3 天 · 12/8—12/10</p>
+        <label class="task"><input type="checkbox" data-id="t10"><span class="task__box"></span><span class="task__txt">线上买玉龙雪山门票 + 环保车票（6 人占座）</span></label>
+        <label class="task"><input type="checkbox" data-id="t11"><span class="task__box"></span><span class="task__txt">确认《印象丽江》12 月场次（可选，宝宝状态优先）</span></label>
+        <label class="task"><input type="checkbox" data-id="t12"><span class="task__box"></span><span class="task__txt">买氧气瓶 2—3 瓶 + 儿童防晒 + 帽子手套围巾厚袜</span></label>
+        <label class="task"><input type="checkbox" data-id="t13"><span class="task__box"></span><span class="task__txt">下载离线地图、预约码截图、存应急电话</span></label>
+        <label class="task"><input type="checkbox" data-id="t14"><span class="task__box"></span><span class="task__txt">证件复印（身份证 / 户口本 / 驾照）分开放</span></label>
+        <label class="task"><input type="checkbox" data-id="t15"><span class="task__box"></span><span class="task__txt">确认 D0 酒店 05:20 班车能一趟装下 6 人 + 行李</span></label>
+      </div>
+
+      <div class="group">
+        <p class="group__hd">出发前 1 天 · 12/11</p>
+        <label class="task"><input type="checkbox" data-id="t16"><span class="task__box"></span><span class="task__txt">打包，宝宝用品单独一包</span></label>
+        <label class="task"><input type="checkbox" data-id="t17"><span class="task__box"></span><span class="task__txt">充电宝充满、相机 / 存储卡就位</span></label>
+        <label class="task"><input type="checkbox" data-id="t18"><span class="task__box"></span><span class="task__txt">跟阿奈耶确认停车位、早餐时间、到店约 13:20</span></label>
+        <label class="task"><input type="checkbox" data-id="t19"><span class="task__box"></span><span class="task__txt">跟一嗨门店确认 10:30 取车与到达厅 / 蜂巢柜位置</span></label>
+        <label class="task"><input type="checkbox" data-id="t20"><span class="task__box"></span><span class="task__txt">21:00 花地湾出发 → 人和站，22:45 前哄睡</span></label>
+      </div>
+
+      <div class="group">
+        <p class="group__hd">D1 出发</p>
+        <label class="task"><input type="checkbox" data-id="t21"><span class="task__box"></span><span class="task__txt">证件袋、现金 / 信用卡、宝宝安抚物、机上宝宝餐</span></label>
+      </div>
+
+      <button class="ghostbtn" type="button" id="todoReset">清除全部勾选</button>
+    </div>
+  </section>
+
+  <!-- ============ EMERGENCY ============ -->
+  <section class="screen" id="s8">
+    <header class="head">
+      <span class="ghost serif" aria-hidden="true">SOS</span>
+      <p class="kicker"><span class="bar"></span>应急 · 存进手机</p>
+      <h1 class="title">万一的时候</h1>
+      <p class="lede">点号码即复制，可直接粘到微信发给同行的人。医院可直接跳高德导航。</p>
+    </header>
+
+    <div class="sos">
+      <button type="button" data-copy="120">
+        <span class="sos__n">120</span>
+        <span class="sos__k">急救 · 高原不适先下撤</span>
+      </button>
+      <button type="button" data-copy="110">
+        <span class="sos__n">110</span>
+        <span class="sos__k">报警 · 证件财物丢失</span>
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>常用电话</span><span>点击复制</span></div>
+      <button class="numline" type="button" data-copy="12345">
+        <span class="numline__l"><b>12345</b><span>政务服务 / 旅游投诉</span></span>
+        <span class="numline__v">12345</span>
+      </button>
+      <button class="numline" type="button" data-copy="12301">
+        <span class="numline__l"><b>12301</b><span>全国旅游服务热线</span></span>
+        <span class="numline__v">12301</span>
+      </button>
+      <button class="numline" type="button" data-copy="400-888-6608">
+        <span class="numline__l"><b>一嗨租车客服</b><span>取车时再存门店电话 · 订单 1248351630</span></span>
+        <span class="numline__v">400-888-6608</span>
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>就近医院</span><span>高德导航</span></div>
+      <div class="hosp">
+        <span class="hosp__l"><b>大理州人民医院</b><span>大理市下关 · 发烧 / 呕吐 / 精神差就近就医</span></span>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E5%A4%A7%E7%90%86%E5%B7%9E%E4%BA%BA%E6%B0%91%E5%8C%BB%E9%99%A2&amp;city=大理&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航</a>
+      </div>
+      <div class="hosp">
+        <span class="hosp__l"><b>丽江市人民医院</b><span>丽江市古城区福慧路 · 雪山下来不适优先这里</span></span>
+        <a class="amap" href="https://uri.amap.com/search?keyword=%E4%B8%BD%E6%B1%9F%E5%B8%82%E4%BA%BA%E6%B0%91%E5%8C%BB%E9%99%A2&amp;city=丽江&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>备用方案</span><span>降级优先</span></div>
+      <div class="kv"><b>去程延误</b><span>广州—大理直飞少，误机基本等次日；D1 压缩为取车 → 入住 → 晚餐，海舌挪 D2 清晨</span></div>
+      <div class="kv"><b>返程延误</b><span>及时改签；还车仍按订单 09:30 执行，别把车停在机场过夜</span></div>
+      <div class="kv"><b>雪山停运</b><span>A 组改牦牛坪 / 云杉坪；12/16 早班机没有补窗口，按官方规则退改</span></div>
+      <div class="kv"><b>宝宝生病</b><span>立即降级行程（酒店休息 + 就近就医），雪山和长途全部让路</span></div>
+      <div class="kv"><b>保险报案</b><span>以保单为准，出单后把报案电话存进手机</span></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var deck = document.getElementById('deck');
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.dock a'));
+  var progFill = document.getElementById('progFill');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var palettes = ['d0', 'lake', 'lake', 'snow', 'snow', 'snow', 'd0', 'lake', 'alert'];
+  var themeColors = { d0: '#120b08', lake: '#071a1d', snow: '#101923', alert: '#190c0c' };
+  var current = 0;
+
+  function clamp(n) { return Math.max(0, Math.min(screens.length - 1, n)); }
+
+  function setActive(i) {
+    i = clamp(i);
+    if (i === current && document.body.className === 'p-' + palettes[i]) return;
+    current = i;
+    document.body.className = 'p-' + palettes[i];
+    if (themeMeta) themeMeta.setAttribute('content', themeColors[palettes[i]]);
+    chips.forEach(function (c, j) {
+      var on = j === i;
+      c.classList.toggle('is-on', on);
+      if (on) c.setAttribute('aria-current', 'true');
+      else c.removeAttribute('aria-current');
+    });
+    var chip = chips[i];
+    if (chip) {
+      var target = chip.offsetLeft - document.getElementById('dock').clientWidth / 2 + chip.offsetWidth / 2;
+      document.getElementById('dock').scrollLeft = target;
     }
-  });
-}
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-      const idx = Number(entry.target.dataset.index);
-      applyTheme(idx);
-    }
-  });
-}, { root: containerEl, threshold: [0.55] });
-
-Array.from(containerEl.children).forEach(sec => observer.observe(sec));
-
-// 轻量光影粒子引擎
-const canvas = document.getElementById('particle-canvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
-
-function resizeCanvas() {
-  canvas.width = shell.clientWidth;
-  canvas.height = shell.clientHeight;
-}
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-for (let i = 0; i < 28; i++) {
-  particles.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 2 + 0.8,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: -Math.random() * 0.4 - 0.15,
-    alpha: Math.random() * 0.5 + 0.2
-  });
-}
-
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (const p of particles) {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
-    if (p.x < -10) p.x = canvas.width + 10;
-    if (p.x > canvas.width + 10) p.x = -10;
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${currentParticleRGB}, ${p.alpha})`;
-    ctx.fill();
   }
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
+
+  function updateProgress() {
+    var max = deck.scrollHeight - deck.clientHeight;
+    var p = max > 0 ? deck.scrollTop / max : 0;
+    progFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      var i = clamp(Math.round(deck.scrollTop / deck.clientHeight));
+      setActive(i);
+      updateProgress();
+    });
+  }
+  deck.addEventListener('scroll', onScroll, { passive: true });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      var i = parseInt(c.getAttribute('href').replace('#s', ''), 10);
+      var top = screens[i].offsetTop;
+      deck.scrollTo({ top: top, behavior: 'smooth' });
+      screens[i].scrollTop = 0;
+      setActive(i);
+      history.replaceState(null, '', '#s' + i);
+    });
+  });
+
+  /* expandable timeline nodes: one open at a time per timeline */
+  function setRow(row, open) {
+    var more = row.querySelector('.more');
+    row.classList.toggle('open', open);
+    if (!more) return;
+    window.clearTimeout(more._t);
+    if (open) {
+      more.style.height = more.scrollHeight + 'px';
+      more._t = window.setTimeout(function () {
+        if (row.classList.contains('open')) more.style.height = 'auto';
+      }, 420);
+    } else {
+      var h = more.getBoundingClientRect().height;
+      if (h > 0) {
+        more.style.height = h + 'px';
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            if (!row.classList.contains('open')) more.style.height = '0px';
+          });
+        });
+      } else {
+        more.style.height = '0px';
+      }
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.node'), function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('.row');
+      var list = row.parentElement;
+      var willOpen = !row.classList.contains('open');
+      Array.prototype.forEach.call(list.children, function (sibling) {
+        if (sibling !== row && sibling.classList.contains('row')) {
+          setRow(sibling, false);
+          var b = sibling.querySelector('.node');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      });
+      setRow(row, willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
+
+  /* D4 group switch */
+  var segButtons = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+  segButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      segButtons.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-group]'), function (p) {
+        p.hidden = p.getAttribute('data-group') !== btn.getAttribute('data-g');
+      });
+    });
+  });
+
+  /* toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 1700);
+  }
+
+  /* copy phone numbers */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('已复制 ' + text);
+      }).catch(function () {
+        legacyCopy(text);
+        toast('已复制 ' + text);
+      });
+    } else {
+      legacyCopy(text);
+      toast('已复制 ' + text);
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
+    el.addEventListener('click', function () {
+      copyText(el.getAttribute('data-copy'));
+    });
+  });
+
+  /* todo persistence */
+  var TODO_KEY = 'yn-trip-todo-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.task input'));
+  var fill = document.getElementById('todoFill');
+  var countEl = document.getElementById('todoCount');
+  var pctEl = document.getElementById('todoPct');
+  var hintEl = document.getElementById('todoHint');
+  var done = {};
+  try {
+    var raw = window.localStorage.getItem(TODO_KEY);
+    if (raw) {
+      var arr = JSON.parse(raw);
+      if (Array.isArray(arr)) arr.forEach(function (id) { done[id] = true; });
+    }
+  } catch (e) {}
+
+  function saveTodo() {
+    try {
+      var ids = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute('data-id'); });
+      window.localStorage.setItem(TODO_KEY, JSON.stringify(ids));
+    } catch (e) {}
+  }
+  function paintTodo() {
+    var total = boxes.length;
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = total ? Math.round(n / total * 100) : 0;
+    fill.style.width = pct + '%';
+    countEl.textContent = n + ' / ' + total;
+    pctEl.textContent = pct + '%';
+    hintEl.textContent = n === total ? '全部就绪 ✦' : (n === 0 ? '逐项打勾' : '还差 ' + (total - n) + ' 项');
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!done[b.getAttribute('data-id')];
+    b.addEventListener('change', function () { saveTodo(); paintTodo(); });
+  });
+  paintTodo();
+
+  var resetBtn = document.getElementById('todoReset');
+  resetBtn.addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    try { window.localStorage.removeItem(TODO_KEY); } catch (e) {}
+    paintTodo();
+    toast('已清除全部勾选');
+  });
+
+  /* initial state */
+  var hashMatch = /^#s([0-8])$/.exec(window.location.hash);
+  if (hashMatch) {
+    var idx = parseInt(hashMatch[1], 10);
+    deck.scrollTop = screens[idx].offsetTop;
+    setActive(idx);
+  } else {
+    setActive(0);
+  }
+  updateProgress();
+})();
 </script>
 </body>
 </html>
