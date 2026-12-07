@@ -394,24 +394,31 @@
     .dock{background:rgba(14,14,16,.92)}
     .money,.sos button,.meet{background:rgba(24,26,30,.78)}
   }
-  /* ---- 天气：每屏顶部一条「天光」 + 一枚数值 chip ---- */
+  /* ---- 天气：每屏一张小卡，上行「今天」，下行「行程日预报」 ---- */
   .wx{
-    display:flex;align-items:baseline;gap:9px;
-    margin:14px 0 0;padding:11px 15px;border-radius:14px;
+    display:flex;flex-direction:column;gap:6px;
+    margin:14px 0 0;padding:11px 15px 12px;border-radius:14px;
     border:1px solid rgba(255,236,214,.13);
     background:linear-gradient(180deg,rgba(255,252,248,.065),rgba(255,252,248,.018));
     font-family:var(--serif);transition:border-color .5s ease,background .5s ease;
   }
-  .wx__p{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:var(--muted);flex:none}
-  .wx__c{font-size:15.5px;color:var(--ink);opacity:.88;flex:none;letter-spacing:.04em}
-  .wx__t{font-size:20px;color:#fff3e2;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .wx__pop{margin-left:auto;font-family:var(--sans);font-size:12px;color:var(--muted);flex:none;display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+  .wx__r{display:flex;align-items:baseline;gap:9px}
+  .wx__p{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--muted);flex:none;width:64px;white-space:nowrap}
+  .wx__c{font-size:15.5px;color:var(--ink);opacity:.9;flex:none;letter-spacing:.04em}
+  .wx__t{font-size:19px;color:#fff3e2;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wx__pop{margin-left:auto;font-family:var(--sans);font-size:11.5px;color:var(--muted);flex:none;display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
   .wx__pop:before{content:"";width:4px;height:4px;border-radius:50%;background:#7fb3d5;opacity:.8}
+  /* 下行是预报，不是事实，弱化处理 */
+  .wx__r--f{opacity:.6}
+  .wx__r--f .wx__c{font-size:13.5px}
+  .wx__r--f .wx__t{font-size:14.5px;color:#e6dbc9}
+  .wx__r--f .wx__pop{font-size:11px}
   .wx--warn{border-color:rgba(255,150,90,.4);background:linear-gradient(180deg,rgba(255,140,70,.1),rgba(255,140,70,.02))}
-  .wx--warn .wx__c{color:#ffc79a;opacity:1}
-  .wx--warn .wx__t{color:#ffc79a}
-  .wx--warn .wx__pop{color:#ffb98a}
-  .wx--warn .wx__pop:before{background:#ffa06a}
+  .wx--warn .wx__r--f{opacity:1}
+  .wx--warn .wx__r--f .wx__c{color:#ffc79a}
+  .wx--warn .wx__r--f .wx__t{color:#ffc79a}
+  .wx--warn .wx__r--f .wx__pop{color:#ffb98a}
+  .wx--warn .wx__r--f .wx__pop:before{background:#ffa06a}
 
   /* 天光：只占每屏顶部，往下自然淡出，不压内容 */
   .wxsky{
@@ -519,7 +526,7 @@
         <li>明早 05:00 起</li>
       </ul>
     </header>
-
+    <div class="wx" data-place="gz" data-date="2026-12-11" data-label="广州">—</div>
     <div class="panel">
       <div class="panel__hd"><span>今晚节奏</span><span>点按展开避坑</span></div>
       <div class="timeline">
@@ -1787,7 +1794,9 @@
   function applySky(i) {
     if (!wxs) return;
     var day = DAYS[i];
-    var w = day && idxCache ? idxCache[k(day.p, day.d)] : null;
+    if (!day || !idxCache) { wxs.removeAttribute('data-sky'); return; }
+    /* 天光跟「今天」的真实天气走；行程日当天二者合一 */
+    var w = idxCache[k(day.p, todayISO())] || idxCache[k(day.p, day.d)];
     if (w && w.code != null) wxs.setAttribute('data-sky', skyOf(w.code));
     else wxs.removeAttribute('data-sky');
   }
@@ -1801,31 +1810,45 @@
     return one(mn) + (mn < 0 ? '～' : '—') + one(mx) + '℃';
   }
 
+  /* 今天（按 Asia/Shanghai 计），用于取「今天这天的天气」 */
+  function todayISO() {
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+
+  function row(w, labelStr, isForecast) {
+    var cond = w ? (CODES[w.code] || '—') : '—';
+    var t = w ? fmtT(w.min, w.max) : '—';
+    var pop = (w && isForecast && w.pop != null)
+      ? '<span class="wx__pop">' + w.pop + '%</span>' : '';
+    return '<span class="wx__r' + (isForecast ? ' wx__r--f' : '') + '">' +
+      '<span class="wx__p">' + labelStr + '</span>' +
+      '<span class="wx__c">' + cond + '</span>' +
+      '<span class="wx__t">' + t + '</span>' + pop + '</span>';
+  }
+
   function paint(idx, ts) {
     idxCache = idx;
+    var TODAY = todayISO();
     var els = document.querySelectorAll('.wx[data-place][data-date]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       var place = el.getAttribute('data-place');
-      var w = idx[k(place, el.getAttribute('data-date'))];
-      var label = el.getAttribute('data-label') || (PLACES[place] && PLACES[place].name) || '';
+      var trip = el.getAttribute('data-date');
+      var now = idx[k(place, TODAY)] || null;
+      var fc = idx[k(place, trip)] || null;
       el.classList.remove('wx--warn');
-      if (!w) {
-        el.innerHTML = '<span class="wx__p">' + label + '</span><span class="wx__t">—</span>';
-        continue;
+      /* 行程当天正好是今天：只显示一行「今天」；否则上行今天、下行行程日预报 */
+      if (trip === TODAY) el.innerHTML = row(now || fc, '今天', false);
+      else el.innerHTML = row(now, '今天', false) +
+                          row(fc, trip.slice(5).replace('-', '.') + ' 预报', true);
+      if (fc && (SNOW_CODES.indexOf(fc.code) > -1 || (fc.pop != null && fc.pop >= 70))) {
+        el.classList.add('wx--warn');
       }
-      var cond = CODES[w.code] || '—';
-      var warn = SNOW_CODES.indexOf(w.code) > -1 || (w.pop != null && w.pop >= 70);
-      el.innerHTML =
-        '<span class="wx__p">' + label + '</span>' +
-        '<span class="wx__c">' + cond + '</span>' +
-        '<span class="wx__t">' + fmtT(w.min, w.max) + '</span>' +
-        (w.pop != null ? '<span class="wx__pop">' + w.pop + '%</span>' : '');
-      if (warn) el.classList.add('wx--warn');
       var dd = ts ? new Date(ts) : null;
       el.setAttribute('title',
-        'Open-Meteo' + (dd ? ' · 更新 ' + pad(dd.getHours()) + ':' + pad(dd.getMinutes()) : '') +
-        ' · 降水概率 ' + (w.pop != null ? w.pop + '%' : '—'));
+        'Open-Meteo · 上行＝%s 当地实况, 下行＝行程日预报'.replace('%s', TODAY) +
+        (dd ? ' · 更新 ' + pad(dd.getHours()) + ':' + pad(dd.getMinutes()) : ''));
     }
     applySky(currentIndex());
   }
@@ -1852,8 +1875,7 @@
     var els = document.querySelectorAll('.wx[data-place][data-date]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      var label = el.getAttribute('data-label') || '';
-      el.innerHTML = '<span class="wx__p">' + label + '</span><span class="wx__t">—</span>';
+      el.innerHTML = '<span class="wx__r"><span class="wx__p">今天</span><span class="wx__c">—</span><span class="wx__t">—</span></span>';
       el.setAttribute('title', '实时天气暂不可用（网络或接口限制）');
     }
     if (wxs) wxs.removeAttribute('data-sky');
