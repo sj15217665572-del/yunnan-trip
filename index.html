@@ -394,93 +394,6 @@
     .dock{background:rgba(14,14,16,.92)}
     .money,.sos button,.meet{background:rgba(24,26,30,.78)}
   }
-  /* ---- 天气：每屏一张小卡，上行「今天」，下行「行程日预报」 ---- */
-  .wx{
-    display:flex;flex-direction:column;gap:6px;
-    margin:14px 0 0;padding:11px 15px 12px;border-radius:14px;
-    border:1px solid rgba(255,236,214,.13);
-    background:linear-gradient(180deg,rgba(255,252,248,.065),rgba(255,252,248,.018));
-    font-family:var(--serif);transition:border-color .5s ease,background .5s ease;
-  }
-  .wx__r{display:flex;align-items:baseline;gap:9px}
-  .wx__p{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--muted);flex:none;width:64px;white-space:nowrap}
-  .wx__c{font-size:15.5px;color:var(--ink);opacity:.9;flex:none;letter-spacing:.04em}
-  .wx__t{font-size:19px;color:#fff3e2;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .wx__pop{margin-left:auto;font-family:var(--sans);font-size:11.5px;color:var(--muted);flex:none;display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
-  .wx__pop:before{content:"";width:4px;height:4px;border-radius:50%;background:#7fb3d5;opacity:.8}
-  /* 下行是预报，不是事实，弱化处理 */
-  .wx__r--f{opacity:.6}
-  .wx__r--f .wx__c{font-size:13.5px}
-  .wx__r--f .wx__t{font-size:14.5px;color:#e6dbc9}
-  .wx__r--f .wx__pop{font-size:11px}
-  .wx--warn{border-color:rgba(255,150,90,.4);background:linear-gradient(180deg,rgba(255,140,70,.1),rgba(255,140,70,.02))}
-  .wx--warn .wx__r--f{opacity:1}
-  .wx--warn .wx__r--f .wx__c{color:#ffc79a}
-  .wx--warn .wx__r--f .wx__t{color:#ffc79a}
-  .wx--warn .wx__r--f .wx__pop{color:#ffb98a}
-  .wx--warn .wx__r--f .wx__pop:before{background:#ffa06a}
-
-  /* 天光：只占每屏顶部，往下自然淡出，不压内容 */
-  .wxsky{
-    position:absolute;inset:0;overflow:hidden;pointer-events:none;
-    opacity:0;mix-blend-mode:screen;transition:opacity 1.6s ease;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.62) 32%,rgba(0,0,0,.26) 44%,rgba(0,0,0,.06) 54%,transparent 62%);
-            mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.62) 32%,rgba(0,0,0,.26) 44%,rgba(0,0,0,.06) 54%,transparent 62%);
-  }
-  .wxsky[data-sky]{opacity:var(--wx-a,.5)}
-  .wxsky:before{content:"";position:absolute;inset:-10% -8%;opacity:0;transition:opacity .9s ease}
-
-  /* 雨：极细的斜雨，只在顶部一小片，往下就散了 */
-  .wxsky[data-sky=rain]{--wx-a:.34;background:none}
-  .wxsky[data-sky=rain]:before{
-    opacity:1;transform:skewX(-11deg);
-    background-image:repeating-linear-gradient(90deg,transparent 0 15px,rgba(202,230,255,.62) 15px 16px);
-    -webkit-mask-image:repeating-linear-gradient(180deg,#000 0 13px,transparent 13px 66px);
-            mask-image:repeating-linear-gradient(180deg,#000 0 13px,transparent 13px 66px);
-    -webkit-mask-size:100% 66px;mask-size:100% 66px;
-    animation:wxFall 1.05s linear infinite;
-  }
-  @keyframes wxFall{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 66px;mask-position:0 66px}}
-
-  /* 雪：极轻的雪点，慢速飘落 */
-  .wxsky[data-sky=snow]{--wx-a:.62;background:none}
-  .wxsky[data-sky=snow]:before{
-    opacity:1;
-    background-image:
-      radial-gradient(1.5px 1.5px at 18px 26px,rgba(255,255,255,.9),transparent 1.6px),
-      radial-gradient(1.2px 1.2px at 62px 74px,rgba(214,236,255,.8),transparent 1.3px),
-      radial-gradient(2.1px 2.1px at 108px 16px,rgba(255,255,255,.6),transparent 2.2px),
-      radial-gradient(1.3px 1.3px at 34px 96px,rgba(238,248,255,.7),transparent 1.4px);
-    background-size:128px 128px,128px 128px,128px 128px,128px 128px;
-    animation:wxSnow 26s linear infinite;
-  }
-  @keyframes wxSnow{from{background-position:0 0,0 0,0 0,0 0}to{background-position:-14px 128px,11px 96px,22px 160px,-7px 192px}}
-
-  /* 雾：两条贴着顶部的湿冷带 */
-  .wxsky[data-sky=fog]{
-    --wx-a:.6;
-    background-image:
-      radial-gradient(58% 40% at 18% 6%,rgba(206,222,232,.5),transparent 70%),
-      radial-gradient(52% 34% at 84% 24%,rgba(176,198,212,.42),transparent 72%);
-    filter:blur(10px);
-  }
-  /* 云：云影缓慢横移 */
-  .wxsky[data-sky=cloud]{
-    --wx-a:.62;
-    background-image:
-      radial-gradient(64% 44% at 22% 5%,rgba(186,196,212,.5),transparent 72%),
-      radial-gradient(56% 38% at 78% 19%,rgba(150,164,184,.4),transparent 74%);
-    filter:blur(18px);
-    animation:wxDrift 30s ease-in-out infinite alternate;
-  }
-  @keyframes wxDrift{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
-  /* 晴：一道偏暖的斜光 */
-  .wxsky[data-sky=sun]{
-    --wx-a:.65;
-    background-image:linear-gradient(112deg,rgba(255,226,170,.5) 0%,rgba(255,198,120,.12) 34%,transparent 56%);
-    filter:blur(6px);
-  }
-  @media (prefers-reduced-motion:reduce){.wxsky,.wxsky:before{animation:none!important}}
 </style>
 </head>
 <body class="p-d0">
@@ -494,7 +407,6 @@
   <div class="orb orb--1"></div>
   <div class="orb orb--2"></div>
   <div class="grain"></div>
-  <div class="wxsky" aria-hidden="true"></div>
 </div>
 
 <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
@@ -526,7 +438,6 @@
         <li>明早 05:00 起</li>
       </ul>
     </header>
-    <div class="wx" data-place="gz" data-date="2026-12-11" data-label="广州">—</div>
     <div class="panel">
       <div class="panel__hd"><span>今晚节奏</span><span>点按展开避坑</span></div>
       <div class="timeline">
@@ -611,7 +522,6 @@
         <li>日落 18:20</li>
         <li>住 湾桥 · 已订</li>
       </ul>
-    <div class="wx" data-place="dali" data-date="2026-12-12" data-label="大理">—</div>
     </header>
 
     <div class="panel">
@@ -742,7 +652,6 @@
         <li>日出 07:55</li>
         <li>日落 18:20</li>
       </ul>
-    <div class="wx" data-place="sl" data-date="2026-12-13" data-label="双廊">—</div>
     </header>
 
     <div class="panel">
@@ -858,7 +767,6 @@
         <li>海拔 2400m</li>
         <li>连住 2 晚</li>
       </ul>
-    <div class="wx" data-place="bs" data-date="2026-12-14" data-label="白沙">—</div>
     </header>
 
     <div class="panel">
@@ -974,8 +882,6 @@
         <li>10:45 会合</li>
         <li>晚上 · 丽江古城</li>
       </ul>
-    <div class="wx" data-place="snow" data-date="2026-12-15" data-label="雪山4506m">—</div>
-    <div class="wx" data-place="bs" data-date="2026-12-15" data-label="白沙">—</div>
     </header>
 
     <div class="seg" role="tablist" aria-label="玉龙雪山分组">
@@ -1241,7 +1147,6 @@
         <li>09:30 还车</li>
         <li>10:45 起飞</li>
       </ul>
-    <div class="wx" data-place="bs" data-date="2026-12-16" data-label="白沙">—</div>
     </header>
 
     <div class="panel">
@@ -1523,7 +1428,6 @@
     current = i;
     document.body.className = 'p-' + palettes[i];
     if (themeMeta) themeMeta.setAttribute('content', themeColors[palettes[i]]);
-    document.dispatchEvent(new CustomEvent('screenchange', { detail: { index: i } }));
     chips.forEach(function (c, j) {
       var on = j === i;
       c.classList.toggle('is-on', on);
@@ -1721,190 +1625,6 @@
     setActive(0);
   }
   updateProgress();
-})();
-</script>
-<script>
-/* 实时天气 · Open-Meteo（免 key / CORS 全开 / 16 天预报）
-   设计原则：不把 6 天摊在 D0。每屏只显示「这天的天气」，
-   并让整页背景氛围也跟着当天行程所在地走（D0 广州 / D1·D2 大理洱海 / D3·D5 白沙 / D4 雪山）。 */
-(function () {
-  var PLACES = {
-    gz:   { lat: 23.1291, lon: 113.2644, name: '广州' },
-    dali: { lat: 25.6065, lon: 100.2676, name: '大理' },
-    sl:   { lat: 25.9032, lon: 100.1917, name: '双廊' },
-    bs:   { lat: 26.8893, lon: 100.2772, name: '白沙' },
-    snow: { lat: 27.1006, lon: 100.18, elev: 4506, name: '4506m' }
-  };
-  /* 屏 → 当天主场地（顺序必须与 #deck 内 .screen 一致） */
-  var DAYS = [
-    { p: 'gz', d: '2026-12-11' },
-    { p: 'dali', d: '2026-12-12' },
-    { p: 'sl', d: '2026-12-13' },
-    { p: 'bs', d: '2026-12-14' },
-    { p: 'snow', d: '2026-12-15' },
-    { p: 'bs', d: '2026-12-16' },
-    null, null, null
-  ];
-  var CODES = {
-    0: '晴', 1: '晴间多云', 2: '多云', 3: '阴', 45: '雾', 48: '冻雾',
-    51: '毛毛雨', 53: '小雨', 55: '雨', 56: '冻雨', 57: '冻雨',
-    61: '小雨', 63: '中雨', 65: '大雨', 66: '冻雨', 67: '冻雨',
-    71: '小雪', 73: '中雪', 75: '大雪', 77: '雪粒',
-    80: '阵雨', 81: '阵雨', 82: '强阵雨', 85: '阵雪', 86: '强阵雪',
-    95: '雷阵雨', 96: '雷雨冰雹', 99: '雷雨冰雹'
-  };
-  var SNOW_CODES = [71, 73, 75, 77, 85, 86];
-  var KEY = 'yn-wx-v4', TTL = 30 * 60 * 1000;
-  var wxs = document.querySelector('.wxsky');
-
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function r1(v) { return Math.round(v * 10) / 10; }
-  function k(p, d) { return p + '|' + d; }
-
-  function byKey(d) {
-    var idx = {};
-    for (var p in d) {
-      var o = d[p]; if (!o || !o.daily) continue;
-      var dy = o.daily;
-      for (var i = 0; i < dy.time.length; i++) {
-        idx[k(p, dy.time[i])] = {
-          code: dy.weather_code[i], max: dy.temperature_2m_max[i],
-          min: dy.temperature_2m_min[i],
-          pop: (dy.precipitation_probability_max || [])[i]
-        };
-      }
-    }
-    return idx;
-  }
-
-  function skyOf(code) {
-    if (code === 0 || code === 1) return 'sun';
-    if (code === 45 || code === 48) return 'fog';
-    if (SNOW_CODES.indexOf(code) > -1) return 'snow';
-    if (code === 2 || code === 3) return 'cloud';
-    return 'rain';             /* 其余都是降水类 */
-  }
-
-  var idxCache = null;
-  function currentIndex() {
-    var m = /^#s(\d)$/.exec(location.hash || '');
-    return m ? (parseInt(m[1], 10) || 0) : 0;
-  }
-
-  function applySky(i) {
-    if (!wxs) return;
-    var day = DAYS[i];
-    if (!day || !idxCache) { wxs.removeAttribute('data-sky'); return; }
-    /* 天光跟「今天」的真实天气走；行程日当天二者合一 */
-    var w = idxCache[k(day.p, todayISO())] || idxCache[k(day.p, day.d)];
-    if (w && w.code != null) wxs.setAttribute('data-sky', skyOf(w.code));
-    else wxs.removeAttribute('data-sky');
-  }
-
-  document.addEventListener('screenchange', function (e) {
-    var i = e.detail && e.detail.index;
-    if (typeof i === 'number') applySky(i);
-  });
-  function fmtT(mn, mx) {
-    function one(v) { var s = '' + Math.round(v); return s.charAt(0) === '-' ? '−' + s.slice(1) : s; }
-    return one(mn) + (mn < 0 ? '～' : '—') + one(mx) + '℃';
-  }
-
-  /* 今天（按 Asia/Shanghai 计），用于取「今天这天的天气」 */
-  function todayISO() {
-    var d = new Date(Date.now() + 8 * 3600 * 1000);
-    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
-  }
-
-  function row(w, labelStr, isForecast) {
-    var cond = w ? (CODES[w.code] || '—') : '—';
-    var t = w ? fmtT(w.min, w.max) : '—';
-    var pop = (w && isForecast && w.pop != null)
-      ? '<span class="wx__pop">' + w.pop + '%</span>' : '';
-    return '<span class="wx__r' + (isForecast ? ' wx__r--f' : '') + '">' +
-      '<span class="wx__p">' + labelStr + '</span>' +
-      '<span class="wx__c">' + cond + '</span>' +
-      '<span class="wx__t">' + t + '</span>' + pop + '</span>';
-  }
-
-  function paint(idx, ts) {
-    idxCache = idx;
-    var TODAY = todayISO();
-    var els = document.querySelectorAll('.wx[data-place][data-date]');
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      var place = el.getAttribute('data-place');
-      var trip = el.getAttribute('data-date');
-      var now = idx[k(place, TODAY)] || null;
-      var fc = idx[k(place, trip)] || null;
-      el.classList.remove('wx--warn');
-      /* 行程当天正好是今天：只显示一行「今天」；否则上行今天、下行行程日预报 */
-      if (trip === TODAY) el.innerHTML = row(now || fc, '今天', false);
-      else el.innerHTML = row(now, '今天', false) +
-                          row(fc, trip.slice(5).replace('-', '.') + ' 预报', true);
-      if (fc && (SNOW_CODES.indexOf(fc.code) > -1 || (fc.pop != null && fc.pop >= 70))) {
-        el.classList.add('wx--warn');
-      }
-      var dd = ts ? new Date(ts) : null;
-      el.setAttribute('title',
-        'Open-Meteo · 上行＝%s 当地实况, 下行＝行程日预报'.replace('%s', TODAY) +
-        (dd ? ' · 更新 ' + pad(dd.getHours()) + ':' + pad(dd.getMinutes()) : ''));
-    }
-    applySky(currentIndex());
-  }
-
-  function fetchAll() {
-    var low = ['gz', 'dali', 'sl', 'bs'];
-    var base = 'https://api.open-meteo.com/v1/forecast?daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=16&past_days=7';
-    var u1 = base + '&latitude=' + low.map(function (p) { return PLACES[p].lat; }).join(',') +
-             '&longitude=' + low.map(function (p) { return PLACES[p].lon; }).join(',');
-    var u2 = base + '&latitude=' + PLACES.snow.lat + '&longitude=' + PLACES.snow.lon +
-             '&elevation=' + PLACES.snow.elev;
-    return Promise.all([
-      fetch(u1).then(function (r) { return r.json(); }),
-      fetch(u2).then(function (r) { return r.json(); })
-    ]).then(function (res) {
-      var out = {}, a = res[0], list = Array.isArray(a) ? a : [a];
-      low.forEach(function (p, i) { out[p] = list[i]; });
-      out.snow = res[1];
-      return out;
-    });
-  }
-
-  function fail() {
-    var els = document.querySelectorAll('.wx[data-place][data-date]');
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      el.innerHTML = '<span class="wx__r"><span class="wx__p">今天</span><span class="wx__c">—</span><span class="wx__t">—</span></span>';
-      el.setAttribute('title', '实时天气暂不可用（网络或接口限制）');
-    }
-    if (wxs) wxs.removeAttribute('data-sky');
-  }
-
-  var cache = null;
-  try { cache = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-  if (cache && cache.data) {
-    try { paint(byKey(cache.data), cache.ts); } catch (e) {}
-  }
-
-  function load() {
-    return fetchAll().then(function (d) {
-      paint(byKey(d), Date.now());
-      try { localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), data: d })); } catch (e) {}
-    }).catch(function () {
-      if (!cache || !cache.data) fail();
-    });
-  }
-  load();
-
-  /* 回到前台且缓存过期时静默刷新 */
-  var last = (cache && cache.ts) ? cache.ts : 0;
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && Date.now() - last > TTL) {
-      last = Date.now();
-      load();
-    }
-  });
 })();
 </script>
 </body>
