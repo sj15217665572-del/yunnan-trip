@@ -394,6 +394,22 @@
     .dock{background:rgba(14,14,16,.92)}
     .money,.sos button,.meet{background:rgba(24,26,30,.78)}
   }
+  /* ---- weather ---- */
+  .wx{margin:-2px 0 20px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;
+      font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;color:rgba(247,242,232,.78);padding-left:2px}
+  .wx__day{font-family:var(--serif);font-size:13px;color:var(--accent);margin-right:2px}
+  .wx b{font-weight:500;color:var(--ink)}
+  .wx__num{font-variant-numeric:tabular-nums;color:rgba(247,242,232,.92)}
+  .wx--warn,.wx--warn b,.wx--warn .wx__num{color:#ffb59a}
+  .wxlist{display:flex;flex-direction:column}
+  .wxrow{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:baseline;
+        padding:9px 0;border-bottom:1px solid var(--hair);font-size:13px}
+  .wxrow:last-child{border-bottom:0}
+  .wxrow__d{font-family:var(--serif);font-size:13px;color:var(--accent)}
+  .wxrow__p{color:rgba(247,242,232,.55);font-size:12px;letter-spacing:.02em}
+  .wxrow__v{font-variant-numeric:tabular-nums;text-align:right;color:rgba(247,242,232,.9);font-size:12.5px;line-height:1.5}
+  .wxrow--warn .wxrow__v{color:#ffb59a}
+  .wxnote{margin:12px 0 0;font-size:11.5px;line-height:1.65;color:rgba(247,242,232,.4)}
 </style>
 </head>
 <body class="p-d0">
@@ -494,6 +510,7 @@
       <h3>悦林小筑（广州白云机场人和地铁站店）</h3>
       <p class="hotel__addr">白云区人和镇人和村富和三街 45 号 · 电话 02031218832 · 已订</p>
       <div class="hotel__foot">
+
         <span class="hotel__meta">地铁 3 号线人和站步行可达 · 需含 05:20 免费送 T2 班车</span>
         <a class="amap" href="https://uri.amap.com/search?keyword=%E6%82%A6%E6%9E%97%E5%B0%8F%E7%AD%91%28%E5%B9%BF%E5%B7%9E%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BA%E4%BA%BA%E5%92%8C%E5%9C%B0%E9%93%81%E7%AB%99%E5%BA%97%29&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener"><span class="amap__pin">📍</span>导航</a>
       </div>
@@ -506,6 +523,19 @@
         <a class="amap" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF%E4%BA%BA%E5%92%8C%E7%AB%99&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener" title="在高德地图搜索 广州地铁3号线人和站"><span class="amap__pin">📍</span>广州地铁 3 号线人和站</a>
         <a class="amap" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BAT2%E8%88%AA%E7%AB%99%E6%A5%BC&amp;city=广州&amp;src=yunnan-trip&amp;callnative=1" target="_blank" rel="noopener" title="在高德地图搜索 广州白云机场T2航站楼"><span class="amap__pin">📍</span>广州白云机场 T2</a>
       </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__hd"><span>未来 6 天天气</span><span id="wxUpd">载入中…</span></div>
+      <div class="wxlist">
+        <div class="wxrow"><span class="wxrow__d">12.11 五</span><span class="wxrow__p">广州 · 人和</span><span class="wxrow__v" data-place="gz" data-date="2026-12-11">—</span></div>
+        <div class="wxrow"><span class="wxrow__d">12.12 六</span><span class="wxrow__p">大理 · 洱海 S 湾</span><span class="wxrow__v" data-place="dali" data-date="2026-12-12">—</span></div>
+        <div class="wxrow"><span class="wxrow__d">12.13 日</span><span class="wxrow__p">大理 · 双廊</span><span class="wxrow__v" data-place="sl" data-date="2026-12-13">—</span></div>
+        <div class="wxrow"><span class="wxrow__d">12.14 一</span><span class="wxrow__p">丽江 · 白沙古镇</span><span class="wxrow__v" data-place="bs" data-date="2026-12-14">—</span></div>
+        <div class="wxrow"><span class="wxrow__d">12.15 二</span><span class="wxrow__p">白沙 / 雪山 4506m</span><span class="wxrow__v"><span data-place="bs" data-date="2026-12-15">—</span><br><span data-place="snow" data-date="2026-12-15">—</span></span></div>
+        <div class="wxrow"><span class="wxrow__d">12.16 三</span><span class="wxrow__p">丽江 · 白沙（06:30 起床）</span><span class="wxrow__v" data-place="bs" data-date="2026-12-16">—</span></div>
+      </div>
+      <p class="wxnote" id="wxNote">Open-Meteo 数值预报，每 30 分钟刷新，临近 1—2 天最准；4506m 比古镇低 10—18℃ 且风大。橙色＝降水概率 ≥50% 或雪。</p>
     </div>
   </section>
 
@@ -521,6 +551,7 @@
         <li>日落 18:20</li>
         <li>住 湾桥 · 已订</li>
       </ul>
+        <div class="wx" data-place="dali" data-date="2026-12-12" data-label="大理">—</div>
     </header>
 
     <div class="panel">
@@ -651,6 +682,7 @@
         <li>日出 07:55</li>
         <li>日落 18:20</li>
       </ul>
+        <div class="wx" data-place="sl" data-date="2026-12-13" data-label="双廊">—</div>
     </header>
 
     <div class="panel">
@@ -766,6 +798,7 @@
         <li>海拔 2400m</li>
         <li>连住 2 晚</li>
       </ul>
+        <div class="wx" data-place="bs" data-date="2026-12-14" data-label="白沙">—</div>
     </header>
 
     <div class="panel">
@@ -881,6 +914,8 @@
         <li>10:45 会合</li>
         <li>晚上 · 丽江古城</li>
       </ul>
+        <div class="wx" data-place="bs" data-date="2026-12-15" data-label="白沙古镇">—</div>
+        <div class="wx" data-place="snow" data-date="2026-12-15" data-label="4506m 索道上站">—</div>
     </header>
 
     <div class="seg" role="tablist" aria-label="玉龙雪山分组">
@@ -1146,6 +1181,7 @@
         <li>09:30 还车</li>
         <li>10:45 起飞</li>
       </ul>
+        <div class="wx" data-place="bs" data-date="2026-12-16" data-label="白沙">—</div>
     </header>
 
     <div class="panel">
@@ -1624,6 +1660,89 @@
     setActive(0);
   }
   updateProgress();
+})();
+</script>
+<script>
+/* 实时天气 · Open-Meteo（免 key / CORS 全开 / 16 天预报） */
+(function(){
+  var PLACES={
+    gz:{lat:23.1291,lon:113.2644,name:'广州'},
+    dali:{lat:25.6065,lon:100.2676,name:'大理'},
+    sl:{lat:25.9032,lon:100.1917,name:'双廊'},
+    bs:{lat:26.8893,lon:100.2772,name:'白沙'},
+    snow:{lat:27.1006,lon:100.18,elev:4506,name:'4506m'}
+  };
+  var CODES={0:'晴',1:'晴间多云',2:'多云',3:'阴',45:'雾',48:'冻雾',51:'毛毛雨',53:'小雨',55:'雨',56:'冻雨',57:'冻雨',
+             61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',
+             82:'强阵雨',85:'阵雪',86:'强阵雪',95:'雷阵雨',96:'雷雨冰雹',99:'雷雨冰雹'};
+  var KEY='yn-wx-v3', TTL=30*60*1000;
+  function pad(n){return n<10?'0'+n:''+n;}
+  function r1(v){return Math.round(v*10)/10;}
+  function fmtDate(d){var p=d.split('-');return p[1]+'.'+p[2];}
+  function k(p,d){return p+'|'+d;}
+  function idxOf(data){
+    var idx={};
+    for(var p in data){ var o=data[p]; if(!o||!o.daily) continue;
+      var dy=o.daily;
+      for(var i=0;i<dy.time.length;i++){
+        idx[k(p,dy.time[i])]={code:dy.weather_code[i],max:dy.temperature_2m_max[i],min:dy.temperature_2m_min[i],
+          pop:(dy.precipitation_probability_max||[])[i]};
+      }
+    }
+    return idx;
+  }
+  function paint(idx,ts){
+    var els=document.querySelectorAll('[data-place][data-date]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      var w=idx[k(el.getAttribute('data-place'),el.getAttribute('data-date'))];
+      if(!w){ el.textContent='—'; continue; }
+      var t=CODES[w.code]||'—', range=r1(w.min)+'—'+r1(w.max)+'℃';
+      var cell=el.closest('.wxrow__v');
+      if(cell){ el.textContent=t+' '+range+(w.pop!=null?' '+w.pop+'%':''); }
+      else{
+        el.innerHTML='<span class="wx__day">'+fmtDate(el.getAttribute('data-date'))+' · '+
+          (el.getAttribute('data-label')||PLACES[el.getAttribute('data-place')].name)+'</span>'+
+          '<span><b>'+t+'</b></span><span class="wx__num">'+range+'</span>'+
+          (w.pop!=null?'<span>降水 '+w.pop+'%</span>':'');
+      }
+      var box=el.closest('.wx')||el.closest('.wxrow');
+      if(box){
+        var warn=(w.pop!=null&&w.pop>=50)||([71,73,75,77,85,86].indexOf(w.code)>-1);
+        var cls=box.classList.contains('wxrow')?'wxrow--warn':'wx--warn';
+        if(warn){box.classList.add(cls);}else{box.classList.remove(cls);}
+      }
+    }
+    var u=document.getElementById('wxUpd');
+    if(u&&ts){var d=new Date(ts);u.textContent='更新 '+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+  }
+  function fetchAll(){
+    var low=['gz','dali','sl','bs'];
+    var base='https://api.open-meteo.com/v1/forecast?daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=16&past_days=7';
+    var u1=base+'&latitude='+low.map(function(p){return PLACES[p].lat;}).join(',')+'&longitude='+low.map(function(p){return PLACES[p].lon;}).join(',');
+    var u2=base+'&latitude='+PLACES.snow.lat+'&longitude='+PLACES.snow.lon+'&elevation='+PLACES.snow.elev;
+    return Promise.all([fetch(u1).then(function(r){return r.json();}),fetch(u2).then(function(r){return r.json();})])
+      .then(function(res){
+        var data={}, a=res[0], list=Array.isArray(a)?a:[a];
+        low.forEach(function(p,i){data[p]=list[i];});
+        data.snow=res[1];
+        return data;
+      });
+  }
+  var cache=null, cachedIdx=null;
+  try{cache=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  if(cache&&cache.data){ try{cachedIdx=idxOf(cache.data); paint(cachedIdx,cache.ts);}catch(e){} }
+  fetchAll().then(function(d){
+    var idx=idxOf(d); paint(idx,Date.now());
+    try{localStorage.setItem(KEY,JSON.stringify({ts:Date.now(),data:d}));}catch(e){}
+  }).catch(function(){
+    if(cachedIdx) return;
+    var els=document.querySelectorAll('[data-place][data-date]');
+    for(var i=0;i<els.length;i++){ els[i].textContent='—'; }
+    var u=document.getElementById('wxUpd'); if(u) u.textContent='实时天气暂不可用';
+    var n=document.getElementById('wxNote');
+    if(n) n.textContent='实时天气暂不可用（网络或接口限制）。参考值：12 月大理 3—17℃、丽江 0—15℃、雪山 4506m −17—−3℃。';
+  });
 })();
 </script>
 </body>
